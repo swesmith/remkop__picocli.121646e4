@@ -115,7 +115,7 @@ class TypedMember implements CommandLine.Model.IAnnotatedElement, CommandLine.Mo
     }
 
     static String propertyName(String methodName) {
-        if (methodName.length() > 3 && (methodName.startsWith("get") || methodName.startsWith("set"))) { return decapitalize(methodName.substring(3)); }
+        if (methodName.length() > 3 && (methodName.startsWith("get") || methodName.startsWith("set"))) { return null; }
         return decapitalize(methodName);
     }
 
