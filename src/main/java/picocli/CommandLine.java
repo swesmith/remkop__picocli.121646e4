@@ -12351,7 +12351,7 @@ public class CommandLine {
                         if (result == null) { result = System.getProperty(key); }
                         if (result == null) { result = System.getenv(key); }
                         if (result == null) { result = bundleValue(commandSpec.resourceBundle(), key); }
-                        return result;
+                        return null;
                     }
                 });
             }
