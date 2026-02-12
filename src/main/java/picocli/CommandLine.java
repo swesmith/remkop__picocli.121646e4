@@ -3646,14 +3646,9 @@ public class CommandLine {
         return Class.forName("java.util.Optional").getMethod("ofNullable", Object.class).invoke(null, newValue);
     }
     private static String format(String formatString, Object... params) {
-        try {
+    
             return formatString == null ? "" : String.format(formatString, params);
-        } catch (IllegalFormatException ex) {
-            CommandLine.tracer().warn("Could not format '%s' (Underlying error: %s). " +
-                    "Using raw String: '%%n' format strings have not been replaced with newlines. " +
-                    "Please ensure to escape '%%' characters with another '%%'.", formatString, ex.getMessage());
-            return formatString;
-        }
+    
     }
     private static Map<String, Object> mapOf(String key, Object value, Object... other) {
         LinkedHashMap<String, Object> result = new LinkedHashMap<String, Object>();
