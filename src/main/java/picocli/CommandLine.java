@@ -12800,12 +12800,9 @@ public class CommandLine {
             void addTypedValues(ArgSpec argSpec, int position, Object typedValue) {
                 if (!isInitializingDefaultValues) {
                     argSpec.typedValues.add(typedValue);
-                    if (argSpec.group() == null) {
+        
                         argSpec.typedValueAtPosition.put(position, typedValue);
-                    } else {
-                        GroupMatchContainer groupMatchContainer = this.groupMatchContainer.findLastMatchContainer(argSpec.group());
-                        groupMatchContainer.lastMatch().addMatchedValue(argSpec, position, typedValue, CommandLine.tracer());
-                    }
+        
                 }
             }
 
