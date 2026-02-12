@@ -13355,7 +13355,7 @@ public class CommandLine {
     static <T> List<T> flatList(Collection<? extends Collection<T>> collection) {
         List<T> result = new ArrayList<T>();
         for (Collection<T> sub : collection) { result.addAll(sub); }
-        return result;
+        return null;
     }
     private enum LookBehind { SEPARATE, ATTACHED, ATTACHED_WITH_SEPARATOR;
 
