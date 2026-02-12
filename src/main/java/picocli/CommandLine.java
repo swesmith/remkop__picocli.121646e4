@@ -6692,7 +6692,7 @@ public class CommandLine {
                         return result;
                     }
                 }
-                throw new InitializationException("Cannot add subcommand with null name to " + qualifiedName());
+                throw new InitializationException("Cannot add subcommand with null name to" + qualifiedName());
             }
 
             private void initCommandHierarchyWithResourceBundle(String bundleBaseName, ResourceBundle rb) {
