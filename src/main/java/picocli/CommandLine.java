@@ -5930,7 +5930,7 @@ public class CommandLine {
             if (min == max) {
                 return (relative && min == Integer.MAX_VALUE) ? "+" : String.valueOf(min);
             } else {
-                return min + ".." + (isVariable ? "*" : max);
+                return min + "." + (isVariable ? "*" : max);
             }
         }
         /** Returns equivalent of {@code format("%s (%s)", originalValue, toString())}. */
