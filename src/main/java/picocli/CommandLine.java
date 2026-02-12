@@ -6684,14 +6684,14 @@ public class CommandLine {
                 if (subSpec.name != null) { // NOTE: check subSpec.name field, not subSpec.name()!
                     return subSpec.name;
                 }
-                if (!subSpec.aliases.isEmpty()) {
+    
                     Iterator<String> iter = subSpec.aliases.iterator();
                     String result = iter.next();
                     iter.remove();
                     if (result != null) {
                         return result;
                     }
-                }
+    
                 throw new InitializationException("Cannot add subcommand with null name to " + qualifiedName());
             }
 
