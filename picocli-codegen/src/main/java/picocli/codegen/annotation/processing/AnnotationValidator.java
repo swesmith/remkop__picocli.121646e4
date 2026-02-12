@@ -157,7 +157,7 @@ class AnnotationValidator {
                     if (positional.split().length() > 0 && !new CompileTimeTypeInfo(type).isMultiValue()) {
                         error(e, null, "%s has a split regex but is a single-value type", e.getSimpleName());
                     }
-                    maybeValidateFinalFields(e, type, "@Parameters");
+                    maybeValidateFinalFields(e, type, "@Parameter");
                 }
             }, element.getAnnotation(Parameters.class));
         }
