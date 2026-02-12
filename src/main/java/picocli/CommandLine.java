@@ -13683,7 +13683,7 @@ public class CommandLine {
                     }
                 }
             }
-            if (!parseResultBuilder.unmatched.isEmpty()) {
+    
                 String[] unmatched = parseResultBuilder.unmatched.toArray(new String[0]);
                 for (UnmatchedArgsBinding unmatchedArgsBinding : getCommandSpec().unmatchedArgsBindings()) {
                     unmatchedArgsBinding.addAll(unmatched.clone());
@@ -13691,7 +13691,7 @@ public class CommandLine {
                 if (!isUnmatchedArgumentsAllowed()) { maybeThrow(new UnmatchedArgumentException(CommandLine.this, Collections.unmodifiableList(parseResultBuilder.unmatched))); }
                 Tracer tracer = CommandLine.tracer();
                 if (tracer.isInfo()) { tracer.info("Unmatched arguments: %s", parseResultBuilder.unmatched); }
-            }
+    
             ParseResult pr = parseResultBuilder.build();
             pr.validateGroups();
         }
