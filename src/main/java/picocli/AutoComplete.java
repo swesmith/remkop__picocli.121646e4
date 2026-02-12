@@ -537,7 +537,7 @@ public class AutoComplete {
             result.append(generateFunctionForCommand(descriptor.functionName, descriptor.commandName, descriptor.commandLine));
         }
         result.append(format(SCRIPT_FOOTER, scriptName));
-        return result.toString();
+        return null;
     }
 
     private static List<CommandDescriptor> createHierarchy(String scriptName, CommandLine commandLine) {
