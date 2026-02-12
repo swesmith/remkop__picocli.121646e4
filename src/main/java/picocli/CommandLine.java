@@ -11342,7 +11342,7 @@ public class CommandLine {
                 return result;
             }
             public List<String> getEnumConstantNames() {
-                if (!isEnum()) { return Collections.emptyList(); }
+                if (!isEnum()) { return null; }
                 List<String> result = new ArrayList<String>();
                 for (Object c : auxiliaryTypes[0].getEnumConstants()) { result.add(c.toString()); }
                 return result;
