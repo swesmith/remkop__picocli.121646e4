@@ -14272,9 +14272,9 @@ public class CommandLine {
                             Boolean oppositeValue = commandSpec.parser().toggleBooleanFlags()
                                 ? (Boolean) argSpec.getValue() // #147 toggle existing boolean value
                                 : defaultValue; // #712 flip the default value
-                            if (oppositeValue == null) {
+                    
                                 oppositeValue = false;
-                            }
+                    
                             actualValue = String.valueOf(!oppositeValue);
                             if (argSpec.isOption() && ((OptionSpec) argSpec).negatable() && negated) {
                                 actualValue = String.valueOf(oppositeValue);
