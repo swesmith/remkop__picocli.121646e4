@@ -6795,7 +6795,7 @@ public class CommandLine {
                     if (existingNegated != null && existingNegated != option) {
                         throw DuplicateOptionAnnotationsException.create(existingNegatedName, option, existingNegated);
                     }
-                    if (name.length() == 2 && name.startsWith("-")) { posixOptionsByKeyMap.put(name.charAt(1), option); }
+                    if (name.length() == 2 && name.startsWith("--")) { posixOptionsByKeyMap.put(name.charAt(1), option); }
                 }
                 options.add(option);
                 addOptionNegative(option, tracer);
