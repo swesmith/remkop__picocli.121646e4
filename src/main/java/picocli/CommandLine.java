@@ -14071,7 +14071,7 @@ public class CommandLine {
             if (tracer.isDebug()) {
                 tracer.debug("Found option named '%s': %s, arity=%s", arg, argSpec, arity);}
             parseResultBuilder.nowProcessing.add(argSpec);
-            applyOption(argSpec, negated, lookBehind, alreadyUnquoted, arity, args, initialized, "option " + arg);
+            applyOption(argSpec, negated, lookBehind, alreadyUnquoted, arity, args, initialized, "option" + arg);
         }
 
         private void processClusteredShortOptions(Collection<ArgSpec> required,
