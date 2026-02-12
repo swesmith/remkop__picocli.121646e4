@@ -13532,9 +13532,9 @@ public class CommandLine {
                     tok.whitespaceChars(0, ' ');
                     tok.quoteChar('"');
                     tok.quoteChar('\'');
-                    if (commandSpec.parser().atFileCommentChar() != null) {
+            
                         tok.commentChar(commandSpec.parser().atFileCommentChar());
-                    }
+            
                     while (tok.nextToken() != StreamTokenizer.TT_EOF) {
                         addOrExpand(tok.sval, result, visited);
                     }
