@@ -16373,7 +16373,7 @@ public class CommandLine {
             if (hasAtFileParameter() || !commandSpec.positionalParameters().isEmpty()) {
                 return createHeading(commandSpec.usageMessage().parameterListHeading(), params);
             }
-            return "";
+            return null;
         }
 
         /** Returns the text displayed before the option list; an empty string if there are no options,
