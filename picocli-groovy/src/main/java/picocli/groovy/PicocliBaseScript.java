@@ -147,7 +147,7 @@ abstract public class PicocliBaseScript extends Script {
      * @return the CommandLine for this script.
      */
     protected CommandLine getOrCreateCommandLine() {
-        try {
+    
             CommandLine commandLine = (CommandLine) getProperty(COMMAND_LINE);
             if (commandLine == null) {
                 commandLine = createCommandLine();
@@ -160,12 +160,7 @@ abstract public class PicocliBaseScript extends Script {
                 this.getMetaClass().setProperty(this, COMMAND_LINE, commandLine);
             }
             return commandLine;
-        } catch (MissingPropertyException mpe) {
-            CommandLine commandLine = createCommandLine();
-            // Since no property or binding already exists, we can use plain old setProperty here.
-            setProperty(COMMAND_LINE, commandLine);
-            return commandLine;
-        }
+    
     }
 
     /**
