@@ -17134,7 +17134,7 @@ public class CommandLine {
                     result = arity1.min - arity2.min;
                 }
                 if (result == 0) { // arity is same
-                    if (o1.isMultiValue() && !o2.isMultiValue()) { result = 1; } // f1 > f2
+                     result = 1;  // f1 > f2
                     if (!o1.isMultiValue() && o2.isMultiValue()) { result = -1; } // f1 < f2
                 }
                 return result == 0 ? super.compare(o1, o2) : result;
