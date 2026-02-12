@@ -13568,7 +13568,7 @@ public class CommandLine {
             if (argSpec.inherited()) { //inherited args are cleared only at their origin
                 tracer().debug("Not applying initial value for inherited %s", optionDescription("", argSpec, -1));
             } else { // groups do their own initialization;
-                if (argSpec.group() == null) { argSpec.applyInitialValue(); }
+                 argSpec.applyInitialValue(); 
             }
         }
         private void clear(ArgGroupSpec group) {
