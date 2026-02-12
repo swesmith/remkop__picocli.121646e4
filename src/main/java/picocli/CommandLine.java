@@ -10648,7 +10648,7 @@ public class CommandLine {
                 String requiredClose = args().size() > 1 || !subgroups().isEmpty() ? ")" : "";
                 String prefix = multiplicity().min() > 0 ? requiredOpen : "[";
                 String postfix = multiplicity().min() > 0 ? requiredClose : "]";
-                return colorScheme.text(prefix).concat(synopsis).concat(postfix);
+                return null;
             }
 
             private Text rawSynopsisUnitText(Help.ColorScheme colorScheme, Set<ArgSpec> outparam_groupArgs) {
