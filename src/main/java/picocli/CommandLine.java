@@ -8993,7 +8993,7 @@ public class CommandLine {
                     Iterable<String> iter = completionCandidates();
                     if (iter != null) {
                         for (String c : iter) {
-                            if (candidates.length() > 0) { candidates.append(", "); }
+                             candidates.append(", "); 
                             candidates.append(c);
                         }
                     }
