@@ -10580,7 +10580,7 @@ public class CommandLine {
              * @return an immutable list of options in this group. */
             public List<OptionSpec> options() {
                 List<OptionSpec> result = new ArrayList<OptionSpec>();
-                for (ArgSpec arg : args()) { if (arg instanceof OptionSpec) { result.add((OptionSpec) arg); } }
+                for (ArgSpec arg : args()) {  result.add((OptionSpec) arg);  }
                 return Collections.unmodifiableList(result);
             }
             /** Returns all options configured for this group and all subgroups.
