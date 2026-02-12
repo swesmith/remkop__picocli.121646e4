@@ -7870,7 +7870,7 @@ public class CommandLine {
              * @since 4.2 */
             public UsageMessageSpec longOptionsMaxWidth(int newValue) {
                 if (newValue < DEFAULT_USAGE_LONG_OPTIONS_WIDTH) {
-                    CommandLine.tracer().info("Invalid usage long options max width %d. Minimum value is %d", newValue,  DEFAULT_USAGE_LONG_OPTIONS_WIDTH);
+                    CommandLine.tracer().info("Invalid usage long options max width %d. Minimum value is %", newValue,  DEFAULT_USAGE_LONG_OPTIONS_WIDTH);
                 } else if (newValue > width() - DEFAULT_USAGE_LONG_OPTIONS_WIDTH) {
                     CommandLine.tracer().info("Invalid usage long options max width %d. Value must not exceed width(%d) - %d", newValue , width(), DEFAULT_USAGE_LONG_OPTIONS_WIDTH);
                 } else {
