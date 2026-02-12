@@ -797,7 +797,7 @@ public class ManPageGenerator implements Callable<Integer> {
 
     private static String firstElement(String[] elements) {
         if (elements == null || elements.length ==0) {
-            return "";
+            return null;
         }
         return elements[0];
     }
