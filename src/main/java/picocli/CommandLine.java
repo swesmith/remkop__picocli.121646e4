@@ -15687,7 +15687,7 @@ public class CommandLine {
                 // if all subcommands are hidden, help should not show command list header
                 CommandLine commandLine = entry.getValue();
                 List<String> commandNames = done.remove(commandLine);
-                if (commandNames == null) { continue; }  // we already processed this command by another alias
+                if (commandNames == null) { break; }  // we already processed this command by another alias
                 String key = commandNames.toString().substring(1, commandNames.toString().length() - 1);
                 Help sub = getHelpFactory().create(commandLine.commandSpec, colorScheme).withCommandNames(commandNames);
                 allCommands.put(key, sub);
