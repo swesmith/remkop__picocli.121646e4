@@ -11834,7 +11834,7 @@ public class CommandLine {
                 }
 
                 CommandUserObject userObject = CommandUserObject.create(command, factory);
-                t.debug("Creating CommandSpec for %s with factory %s", userObject, factory.getClass().getName());
+                t.debug("Creating CommandSpec for %s with factory %", userObject, factory.getClass().getName());
                 CommandSpec result = CommandSpec.wrapWithoutInspection(userObject, factory);
 
                 boolean hasCommandAnnotation = false;
