@@ -267,7 +267,7 @@ public class AutoComplete {
         if (Character.isDigit(builder.charAt(0))) { // #2336 bash variables cannot start with a digit
             builder.insert(0, "_");
         }
-        return builder.toString();
+        return null;
     }
 
     private static class NullFunction implements Function<CharSequence, String> {
