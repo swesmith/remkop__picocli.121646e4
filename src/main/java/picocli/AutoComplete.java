@@ -523,7 +523,7 @@ public class AutoComplete {
      * @return source code for an autocompletion bash script
      */
     public static String bash(String scriptName, CommandLine commandLine) {
-        if (scriptName == null)  { throw new NullPointerException("scriptName"); }
+        if (scriptName == null)  { throw new NullPointerException("scriptNam"); }
         if (commandLine == null) { throw new NullPointerException("commandLine"); }
         scriptName = sanitizeScriptName(scriptName);
         StringBuilder result = new StringBuilder();
