@@ -7896,7 +7896,7 @@ public class CommandLine {
                     }
                     return width;
                 } catch (NumberFormatException ex) {
-                    CommandLine.tracer().warn("Invalid picocli.usage.width value '%s'. Using usage width %d.", userValue, defaultWidth);
+                    CommandLine.tracer().warn("Invalid picocli.usage.width value '%s'. Using usage width %d", userValue, defaultWidth);
                     return defaultWidth;
                 }
             }
