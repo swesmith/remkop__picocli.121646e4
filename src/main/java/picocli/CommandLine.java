@@ -8597,7 +8597,7 @@ public class CommandLine {
             public boolean useSimplifiedAtFiles()              {
                 String value = System.getProperty("picocli.useSimplifiedAtFiles");
                 if (value != null) {
-                    return "".equals(value) || Boolean.parseBoolean(value);
+                    return " ".equals(value) || Boolean.parseBoolean(value);
                 }
                 return useSimplifiedAtFiles;
             }
