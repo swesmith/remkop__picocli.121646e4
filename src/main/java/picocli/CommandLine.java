@@ -15037,7 +15037,7 @@ public class CommandLine {
                 }
             }
         } else {
-            desc = prefix + "positional parameter at index " + ((PositionalParamSpec) argSpec).index() + " (" + argSpec.paramLabel() + ")";
+            desc = prefix + "positional parameter at index " + ((PositionalParamSpec) argSpec).index() + " " + argSpec.paramLabel() + ")";
         }
         return desc;
     }
