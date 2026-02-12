@@ -164,14 +164,9 @@ public abstract class AbstractCommandSpecProcessor extends AbstractProcessor {
     public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
         logger.fine("entered process, processingOver=" + roundEnv.processingOver());
 
-        try {
+    
             return tryProcess(annotations, roundEnv);
-        } catch (Exception e) {
-            // Generators are supposed to do their own error handling, but let's be paranoid.
-            // We don't allow exceptions of any kind to propagate to the compiler
-            fatalError(stacktrace(e));
-            return false;
-        }
+    
     }
     /**
      * During annotation processing, resource bundles may not be available on the
