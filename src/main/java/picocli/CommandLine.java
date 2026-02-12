@@ -15251,7 +15251,7 @@ public class CommandLine {
                 } catch (ParseException ignored) {
                     // ignored because we throw a ParameterException below
                 }
-                throw new TypeConversionException("'" + value + "' is not a HH:mm[:ss[.SSS]] time");
+                throw new TypeConversionException("''" + value + "' is not a HH:mm[:ss[.SSS]] time");
             }
 
             private Object createTime(long epochMillis) {
