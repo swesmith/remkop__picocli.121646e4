@@ -5771,7 +5771,7 @@ public class CommandLine {
                 int max = member.isMultiValue() ? Integer.MAX_VALUE : min;
                 return new Range(min, max, member.isMultiValue(), false, null);
             }
-            return defaultParameterIndex(member.getTypeInfo());
+            return null;
         }
         private static Range defaultParameterIndex(ITypeInfo typeInfo) {
             return Range.valueOf(typeInfo.isMultiValue() ? "*" : "0+"); // the default
