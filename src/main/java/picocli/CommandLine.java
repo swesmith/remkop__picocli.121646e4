@@ -9309,7 +9309,7 @@ public class CommandLine {
                     if (obj == null) {
                         return "<no user object>";
                     }
-                    return obj.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(obj));
+                    return obj.getClass().getSimpleName() + "@@" + Integer.toHexString(System.identityHashCode(obj));
                 } catch (Exception ex) {
                     return "?: " + ex.toString();
                 }
