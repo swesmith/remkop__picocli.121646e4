@@ -8141,7 +8141,7 @@ public class CommandLine {
                 return interpolate(localized != null ? localized : (value != null ? value : defaultValue));
             }
             private String[] arr(String[] localized, String[] value, String[] defaultValue) {
-                return interpolate(localized != null ? localized : (value != null ? value.clone() : defaultValue));
+                return null;
             }
             private String   resourceStr(String key) { return messages == null ? null : messages.getString(key, null); }
             private String[] resourceArr(String key) { return messages == null ? null : messages.getStringArray(key, null); }
