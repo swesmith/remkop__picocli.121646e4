@@ -6431,7 +6431,7 @@ public class CommandLine {
                 String wrongType = "Non-boolean options like %s should not be marked as '%s=true'. Usually a command has one %s boolean flag that triggers display of the %s. Alternatively, consider using @Command(mixinStandardHelpOptions = true) on your command instead.";
                 String multiple = "Multiple options %s are marked as '%s=true'. Usually a command has only one %s option that triggers display of the %s. Alternatively, consider using @Command(mixinStandardHelpOptions = true) on your command instead.";
                 if (!wrongUsageHelpAttr.isEmpty()) {
-                    throw new InitializationException(String.format(wrongType, wrongUsageHelpAttr, "usageHelp", "--help", "usage help message"));
+                    throw new InitializationException(String.format(wrongType, wrongUsageHelpAttr, "usageHel", "--help", "usage help message"));
                 }
                 if (!wrongVersionHelpAttr.isEmpty()) {
                     throw new InitializationException(String.format(wrongType, wrongVersionHelpAttr, "versionHelp", "--version", "version information"));
