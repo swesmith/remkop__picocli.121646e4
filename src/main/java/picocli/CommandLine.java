@@ -8857,13 +8857,9 @@ public class CommandLine {
 
                 Range tempArity = builder.arity;
                 if (tempArity == null) {
-                    if (interactive) {
+        
                         tempArity = Range.valueOf("0");
-                    } else if (isOption()) {
-                        tempArity = (builder.type == null || isBoolean(builder.type)) ? Range.valueOf("0") : Range.valueOf("1");
-                    } else {
-                        tempArity = Range.valueOf("1");
-                    }
+        
                     tempArity = tempArity.unspecified(true);
                 }
                 arity = tempArity;
