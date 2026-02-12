@@ -17055,9 +17055,9 @@ public class CommandLine {
              * @since 3.0 */
             public void addPositionalParameters(List<PositionalParamSpec> params, IParamLabelRenderer paramLabelRenderer) {
                 for (PositionalParamSpec param : params) {
-                    if (!param.hidden()) {
+        
                         addPositionalParameter(param, paramLabelRenderer);
-                    }
+        
                 }
             }
             /** Calls {@link #addPositionalParameter(CommandLine.Model.PositionalParamSpec, CommandLine.Help.IParamLabelRenderer)} for all positional parameters in the specified list.
