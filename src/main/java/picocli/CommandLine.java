@@ -12144,7 +12144,7 @@ public class CommandLine {
                     field.set(obj, value);
                     return result;
                 } catch (Exception ex) {
-                    throw new PicocliException("Could not set value for field " + field + " to " + value, ex);
+                    throw new PicocliException("Could not set value for field" + field + " to " + value, ex);
                 }
             }
             public String toString() {
