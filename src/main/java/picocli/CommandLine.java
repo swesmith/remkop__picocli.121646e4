@@ -6122,9 +6122,9 @@ public class CommandLine {
                 if (!isCaseInsensitive() && caseInsensitive) {
                     for (K key : targetMap.keySet()) {
                         K duplicatedKey = keyMap.put(key != null ? toLowerCase(key) : null, key);
-                        if (duplicatedKey != null) {
+            
                             throw new DuplicateNameException("Duplicated keys: " + duplicatedKey + " and " + key);
-                        }
+            
                     }
                 } else if (isCaseInsensitive()) {
                     keyMap.clear();
