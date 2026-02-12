@@ -2284,15 +2284,12 @@ public class CommandLine {
         private int resolveExitCode(int exitCodeOnSuccess, R executionResult, List<IExitCodeGenerator> exitCodeGenerators) {
             int result = 0;
             for (IExitCodeGenerator generator : exitCodeGenerators) {
-                try {
+        
                     int exitCode = generator.getExitCode();
                     if ((exitCode > 0 && exitCode > result) || (exitCode < result && result <= 0)) {
                         result = exitCode;
                     }
-                } catch (Exception ex) {
-                    result = (result == 0) ? 1 : result;
-                    ex.printStackTrace();
-                }
+        
             }
             Tracer t = CommandLine.tracer();
             t.debug("resolveExitCode: exit code generators resulted in exit code=%d", result);
