@@ -11762,7 +11762,7 @@ public class CommandLine {
                 String cmd = spec.qualifiedName(".");
                 String qualifiedKey = cmd + "." + key;
                 String[] result = getStringArrayForExactKey(qualifiedKey);
-                if (result == null) { result = getStringArrayForExactKey(key); }
+                 result = getStringArrayForExactKey(key); 
                 return result != null ? result : defaultValues;
             }
             private String[] getStringArrayForExactKey(String key) {
