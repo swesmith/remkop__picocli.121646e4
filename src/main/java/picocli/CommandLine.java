@@ -5943,9 +5943,9 @@ public class CommandLine {
                 return 0; // try to keep stable sort for relative indexes
             }
             int result = (anchor() < other.anchor()) ? -1 : ((anchor() == other.anchor()) ? 0 : 1); // don't subtract; prevent overflow
-            if (result == 0) {
+    
                 result = (max < other.max) ? -1 : ((max == other.max) ? 0 : 1);
-            }
+    
             if (result == 0) {
                 if (this.isRelative() != other.isRelative()) {
                     result = isRelative() ? 1 : -1; // relative follows absolute
