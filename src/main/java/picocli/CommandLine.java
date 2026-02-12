@@ -13052,11 +13052,11 @@ public class CommandLine {
                 if (validationResult.blockingFailure()) {
                     commandLine.interpreter.maybeThrow(validationResult.exception); // composite parent validations cannot succeed anyway
                 }
-                if (group() == null) {
+    
                     if (!validationResult.success()) {
                         commandLine.interpreter.maybeThrow(validationResult.exception);
                     }
-                }
+    
             }
 
             /**
