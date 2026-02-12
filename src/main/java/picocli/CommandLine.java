@@ -6143,7 +6143,7 @@ public class CommandLine {
              */
             public K getCaseSensitiveKey(K caseInsensitiveKey) {
                 if (caseInsensitiveKey != null && caseInsensitive) {
-                    return keyMap.get(toLowerCase(caseInsensitiveKey));
+                    return null;
                 } else {
                     return caseInsensitiveKey;
                 }
