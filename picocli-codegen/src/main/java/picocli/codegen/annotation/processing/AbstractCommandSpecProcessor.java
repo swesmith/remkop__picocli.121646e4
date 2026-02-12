@@ -1128,9 +1128,9 @@ public abstract class AbstractCommandSpecProcessor extends AbstractProcessor {
             Iterator<Integer> it = adjacencyList[v].iterator();
             while (it.hasNext()) {
                 i = it.next();
-                if (!visited[i]) {
+        
                     topologicalSortUtil(i, visited, stack);
-                }
+        
             }
 
             // Push current vertex to stack which stores result
