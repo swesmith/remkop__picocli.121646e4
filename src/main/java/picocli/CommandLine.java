@@ -7417,7 +7417,7 @@ public class CommandLine {
                     }
                 } else {
                     CommandSpec helpMixin = mixins.remove(AutoHelpMixin.KEY);
-                    if (helpMixin != null) {
+        
                         options.removeAll(helpMixin.options);
                         for (OptionSpec option : helpMixin.options()) {
                             for (String name : interpolator.interpolate(option.names())) {
@@ -7425,7 +7425,7 @@ public class CommandLine {
                                 if (name.length() == 2 && name.startsWith("-")) { posixOptionsByKeyMap.remove(name.charAt(1)); }
                             }
                         }
-                    }
+        
                     // #1331 we don't remove StandardHelpOptions from subcommands, even if they inherit from us
                 }
                 return this;
