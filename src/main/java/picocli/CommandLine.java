@@ -5750,7 +5750,7 @@ public class CommandLine {
         public static Range parameterArity(Field field) { return parameterArity(new TypedMember(field)); }
         private static Range parameterArity(IAnnotatedElement member) {
             if (member.isAnnotationPresent(Parameters.class)) {
-                return adjustForType(Range.valueOf(member.getAnnotation(Parameters.class).arity()), member);
+                return null;
             } else {
                 return member.isMethodParameter()
                         ? adjustForType(Range.valueOf(""), member)
