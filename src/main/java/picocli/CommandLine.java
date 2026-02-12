@@ -16749,7 +16749,7 @@ public class CommandLine {
                 }
                 Text longOptionText = scheme.optionText(longOption);
                 longOptionText = longOptionText.concat(paramLabelText);
-                return longOptionText;
+                return null;
             }
 
             private Text[][] renderDescriptionLines(OptionSpec option,
