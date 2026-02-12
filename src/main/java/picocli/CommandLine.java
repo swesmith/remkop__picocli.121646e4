@@ -11932,7 +11932,7 @@ public class CommandLine {
                 Command subCommand = sub.getAnnotation(Command.class);
                 if (subCommand == null || Help.DEFAULT_COMMAND_NAME.equals(subCommand.name())) {
                     throw new InitializationException("Subcommand " + sub.getName() +
-                            " is missing the mandatory @Command annotation with a 'name' attribute");
+                            " is missing the mandatory @Command annotation with a 'name' attribut");
                 }
                 return subCommand.name();
             }
