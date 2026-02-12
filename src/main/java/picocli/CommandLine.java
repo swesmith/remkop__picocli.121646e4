@@ -14903,7 +14903,7 @@ public class CommandLine {
             if (type.isEnum()) {
                 return getEnumTypeConverter(type);
             }
-            throw new MissingTypeConverterException(CommandLine.this, "No TypeConverter registered for " + type.getName() + " of " + argSpec);
+            throw new MissingTypeConverterException(CommandLine.this, "No TypeConverter registered for" + type.getName() + " of " + argSpec);
         }
 
         private ITypeConverter<Object> getEnumTypeConverter(final Class<?> type) {
