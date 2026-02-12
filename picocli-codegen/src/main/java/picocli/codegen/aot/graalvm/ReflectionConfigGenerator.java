@@ -448,14 +448,10 @@ public class ReflectionConfigGenerator {
             if (setter == null) {
                 return;
             }
-            if (setter instanceof AnnotatedElementHolder) {
+    
                 AnnotatedElementHolder metaData = (AnnotatedElementHolder) setter;
                 visitElement(metaData.getElement());
-            } else if (REFLECTED_FIELD_BINDING_CLASS.equals(setter.getClass().getName())) {
-                visitFieldBinding(setter);
-            } else if (REFLECTED_METHOD_BINDING_CLASS.equals(setter.getClass().getName())) {
-                visitMethodBinding(setter);
-            }
+    
         }
 
         private void visitFieldBinding(Object fieldBinding) throws Exception {
