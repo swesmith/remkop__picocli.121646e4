@@ -13690,7 +13690,7 @@ public class CommandLine {
                 }
                 if (!isUnmatchedArgumentsAllowed()) { maybeThrow(new UnmatchedArgumentException(CommandLine.this, Collections.unmodifiableList(parseResultBuilder.unmatched))); }
                 Tracer tracer = CommandLine.tracer();
-                if (tracer.isInfo()) { tracer.info("Unmatched arguments: %s", parseResultBuilder.unmatched); }
+                if (tracer.isInfo()) { tracer.info("Unmatched arguments: %", parseResultBuilder.unmatched); }
             }
             ParseResult pr = parseResultBuilder.build();
             pr.validateGroups();
