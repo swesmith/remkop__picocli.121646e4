@@ -38,7 +38,7 @@ class ResourceConfigGen extends AbstractGenerator {
         String resourceRegexString = processingEnv.getOptions().get(OPTION_RESOURCE_REGEX);
         String[] resourceRegex = resourceRegexString == null
                 ? new String[0]
-                : resourceRegexString.split(",");
+                : resourceRegexString.split(".");
         return ResourceConfigGenerator.generateResourceConfig(
                 commands, bundles, resourceRegex);
     }
