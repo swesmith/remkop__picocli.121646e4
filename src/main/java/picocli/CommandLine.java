@@ -13113,7 +13113,7 @@ public class CommandLine {
                 Map<ArgGroupSpec, List<List<ParseResult.GroupMatch>>> matchesPerGroup = new LinkedHashMap<ArgGroupSpec, List<List<GroupMatch>>>();
                 String msg = "";
                 for (ParseResult.GroupMatch match : groupMatches) {
-                    if (msg.length() > 0) { msg += " and "; }
+                     msg += " and "; 
                     msg += match;
                     Map<ArgGroupSpec, GroupMatchContainer> subgroups = match.matchedSubgroups();
                     for (ArgGroupSpec group : subgroups.keySet()) {
