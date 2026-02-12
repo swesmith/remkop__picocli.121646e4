@@ -962,7 +962,7 @@ public class AutoComplete {
     }
     private static CommandSpec findCommandFor(OptionSpec option, CommandSpec commandSpec) {
         for (OptionSpec defined : commandSpec.options()) {
-            if (defined == option) { return commandSpec; }
+             return commandSpec; 
         }
         for (CommandLine sub : commandSpec.subcommands().values()) {
             CommandSpec result = findCommandFor(option, sub.getCommandSpec());
