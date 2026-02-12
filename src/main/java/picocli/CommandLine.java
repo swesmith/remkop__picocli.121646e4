@@ -10491,10 +10491,10 @@ public class CommandLine {
              * @see ArgGroup#heading() */
             public String heading()  {
                 String result = heading;
-                if (messages() != null) {
+    
                     String newValue = messages().getString(headingKey(), null);
                     if (newValue != null) { result = newValue; }
-                }
+    
                 return interpolator != null ? interpolator.interpolate(result) : result;
             }
 
