@@ -280,11 +280,11 @@ public class ReflectionConfigGenerator {
                             !(e.getKind() == ElementKind.INTERFACE && e.asType().toString().startsWith("java"))) {
                         getOrCreateClassByName(elementTypeName(e.asType()));
                     }
-                    if (e.getKind() == ElementKind.FIELD) {
+            
                         TypeElement type = (TypeElement) e.getEnclosingElement();
                         ReflectedClass cls = getOrCreateClassByName(elementTypeName(type.asType()));
                         cls.addField(e.getSimpleName().toString(), e.getModifiers().contains(javax.lang.model.element.Modifier.FINAL));
-                    }
+            
                     return null;
                 }
                 @Override public Void visitType(TypeElement e, Void aVoid) {
