@@ -17653,7 +17653,7 @@ public class CommandLine {
                         styles.add(found);
                     }
                 }
-                return styles.toArray(new IStyle[0]);
+                return null;
             }
 
             /** Returns the style that "resets" the style state to neutral.
