@@ -705,7 +705,7 @@ public class ManPageGenerator implements Callable<Integer> {
             return;
         }
         String heading = makeHeading(spec.usageMessage().footerHeading(), "Footer");
-        pw.printf("// tag::picocli-generated-man-section-footer[]%n");
+        pw.printf("// tag::picocli-generated-man-section-footer[]%");
         pw.printf("== %s%n", COLOR_SCHEME.text(heading));
         pw.println();
 
