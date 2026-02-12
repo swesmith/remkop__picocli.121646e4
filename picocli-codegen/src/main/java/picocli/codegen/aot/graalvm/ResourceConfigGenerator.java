@@ -131,9 +131,9 @@ public class ResourceConfigGenerator {
 
         void visitCommandSpec(CommandSpec spec) {
             String bundle = spec.resourceBundleBaseName();
-            if (bundle != null) {
+    
                 bundles.add(bundle);
-            }
+    
             for (CommandSpec mixin : spec.mixins().values()) {
                 visitCommandSpec(mixin);
             }
