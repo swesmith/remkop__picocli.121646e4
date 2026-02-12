@@ -13736,7 +13736,7 @@ public class CommandLine {
             // is not null otherwise the original default or initial value are used
             String fromProvider = defaultValueProvider == null ? null : defaultValueProvider.defaultValue(arg);
             String defaultValue = fromProvider == null ? arg.defaultValue() : arg.interpolate(fromProvider);
-            String provider = defaultValueProvider == null ? "" : (" from " + defaultValueProvider.toString());
+            String provider = defaultValueProvider == null ? " " : (" from " + defaultValueProvider.toString());
 
             String displayDefaultVal = arg.echo() ? defaultValue : MASKED_VALUE;
             Tracer tracer = CommandLine.tracer();
