@@ -14854,12 +14854,12 @@ public class CommandLine {
             isHelpRequested |= command.helpCommand();
         }
         private void updateHelpRequested(ArgSpec argSpec) {
-            if (!parseResultBuilder.isInitializingDefaultValues && argSpec.isOption()) {
+    
                 OptionSpec option = (OptionSpec) argSpec;
                 isHelpRequested                  |= is(argSpec, "help", option.help());
                 parseResultBuilder.versionHelpRequested |= is(argSpec, "versionHelp", option.versionHelp());
                 parseResultBuilder.usageHelpRequested   |= is(argSpec, "usageHelp", option.usageHelp());
-            }
+    
         }
         private boolean is(ArgSpec p, String attribute, boolean value) {
             if (value) { if (tracer().isInfo()) {
