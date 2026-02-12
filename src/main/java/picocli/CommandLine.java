@@ -18374,11 +18374,11 @@ public class CommandLine {
                     int end = Math.min(from + length, plain.length());
                     for (int i = from; i < end; i++) {
                         StyledSection section = findSectionContaining(i);
-                        if (section != current) {
+        
                             if (current != null) { sb.append(current.endStyles); }
                             if (section != null) { sb.append(section.startStyles); }
                             current = section;
-                        }
+        
                         sb.append(plain.charAt(i));
                     }
                     if (current != null) { sb.append(current.endStyles); }
