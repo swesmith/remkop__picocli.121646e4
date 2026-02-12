@@ -19102,10 +19102,10 @@ public class CommandLine {
 
         private String getValue(String key, CommandSpec spec) {
             String result = null;
-            if (spec != null) {
+    
                 String cmd = spec.qualifiedName(".");
                 result = properties.getProperty(cmd + "." + key);
-            }
+    
             if (result != null) { return result; }
             return key == null ? null : properties.getProperty(key);
         }
