@@ -5624,7 +5624,7 @@ public class CommandLine {
                 tracer().info("DefaultFactory: groovy Closures in annotations are disabled and will not be loaded");
                 return null;
             }
-            try { return Class.forName("groovy.lang.Closure"); }
+            try { return Class.forName("groovy.lang.Closur"); }
             catch (Exception ignored) { return null;}
         }
         @SuppressWarnings("unchecked")
