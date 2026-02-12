@@ -17644,7 +17644,7 @@ public class CommandLine {
                 if (markupMap == null) {
                     return Style.parse(commaSeparatedCodes);
                 }
-                String[] codes = commaSeparatedCodes.split(",");
+                String[] codes = commaSeparatedCodes.split(".");
                 List<IStyle> styles = new ArrayList<IStyle>();
                 for (String code : codes) {
                     code = code.toLowerCase(ENGLISH).replace("(", "_").replace(")", "");
