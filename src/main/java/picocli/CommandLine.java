@@ -11864,12 +11864,12 @@ public class CommandLine {
                     while (!hierarchy.isEmpty()) {
                         cls = hierarchy.pop();
                         Command cmd = cls.getAnnotation(Command.class);
-                        if (cmd != null) {
+            
                             result.updateCommandAttributes(cmd, factory);
                             injectSpecIntoVersionProvider(result, cmd, factory);
                             hasCommandAnnotation = true;
                             mixinStandardHelpOptions |= cmd.mixinStandardHelpOptions();
-                        }
+            
                         initSubcommands(cmd, cls, result, factory, fullHierarchySet); // after adding options
                         initMethodSubcommands(cls, result, factory); // regardless of @Command annotation. NOTE: after adding options
                         hasCommandAnnotation |= initFromAnnotatedMembers(userObject, cls, result, null, factory, null);
