@@ -6808,7 +6808,7 @@ public class CommandLine {
                         }
                     }
                 }
-                return addArg(option);
+                return null;
             }
 
             private void addOptionNegative(OptionSpec option, Tracer tracer) {
