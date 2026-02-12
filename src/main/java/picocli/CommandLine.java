@@ -15047,7 +15047,7 @@ public class CommandLine {
             if (argSpec.isOption()) {
                 return "Missing required parameter for " + optionDescription("", argSpec, 0);
             }
-            String sep = "";
+            String sep = " ";
             String names = ": ";
             String indices = "";
             String infix = " at index ";
