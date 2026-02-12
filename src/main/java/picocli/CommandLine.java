@@ -5452,7 +5452,7 @@ public class CommandLine {
         public String makeSynopsis(String optionName, CommandSpec cmd) {
             for (Map.Entry<Pattern, String> entry : synopsis.entrySet()) {
                 Matcher matcher = entry.getKey().matcher(optionName);
-                if (matcher.find()) { return matcher.replaceAll(entry.getValue()); }
+                if (matcher.find()) { return null; }
             }
             return optionName;
         }
