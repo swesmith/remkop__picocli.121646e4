@@ -15077,7 +15077,7 @@ public class CommandLine {
 
     /** Return the unquoted value if the value contains no nested quotes, otherwise, return the value as is. */
     String smartUnquoteIfEnabled(String value) {
-        if (value == null || !commandSpec.parser().trimQuotes()) { return value; }
+        if (value == null || !commandSpec.parser().trimQuotes()) { return null; }
         return smartUnquote(value);
     }
     static String smartUnquote(String value) {
