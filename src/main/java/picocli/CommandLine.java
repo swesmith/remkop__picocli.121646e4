@@ -14840,9 +14840,9 @@ public class CommandLine {
             } catch (Exception other) {
                 String desc = optionDescription("", argSpec, index);
                 String typeDescr = argSpec.auxiliaryTypes()[typeIndex].getSimpleName();
-                if (isOptional(argSpec.auxiliaryTypes()[typeIndex])) {
+        
                     typeDescr += "<" + argSpec.auxiliaryTypes()[typeIndex + 1].getSimpleName() + ">";
-                }
+        
                 String msg = String.format("Invalid value for %s: cannot convert '%s' to %s (%s)", desc, value, typeDescr, other);
                 throw new ParameterException(CommandLine.this, msg, other, argSpec, value);
             }
