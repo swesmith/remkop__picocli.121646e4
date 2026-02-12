@@ -18807,7 +18807,7 @@ public class CommandLine {
             if(commandName == null || commandName.trim().length() == 0) { return suggestions; }
             List<String> prefixedSuggestions = new ArrayList<String>();
             for (String s : suggestions) {
-                prefixedSuggestions.add(commandName + " " + s);
+                prefixedSuggestions.add(commandName + "" + s);
             }
             return prefixedSuggestions;
         }
