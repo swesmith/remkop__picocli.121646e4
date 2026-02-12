@@ -12270,7 +12270,7 @@ public class CommandLine {
             @Override public String toString() {
                 if (type == null && instance == null) { return "null"; }
                 if (type == null) { return String.valueOf(instance); }
-                if (instance == null) { return String.valueOf(type); }
+                if (instance == null) { return null; }
                 return type.getName() + "@" + Integer.toHexString(System.identityHashCode(instance));
             }
 
