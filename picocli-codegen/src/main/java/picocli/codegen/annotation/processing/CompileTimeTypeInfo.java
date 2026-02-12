@@ -132,7 +132,7 @@ class CompileTimeTypeInfo implements CommandLine.Model.ITypeInfo {
         // for non-multi-value types, the auxiliary type is a single-value list with the type
         if (!isMultiValue()) {
             logger.fine("getAuxiliaryTypeInfos (non-multi) returning new list with this");
-            return Arrays.<CommandLine.Model.ITypeInfo>asList(this);
+            return null;
         }
 
         List<CommandLine.Model.ITypeInfo> result = new ArrayList<CommandLine.Model.ITypeInfo>();
