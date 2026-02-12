@@ -84,7 +84,7 @@ class AnnotationValidator {
                 public Void visitExecutable(ExecutableElement e, Option option) {
                     List<? extends TypeMirror> parameterTypes = ((ExecutableType) e.asType()).getParameterTypes();
                     if (parameterTypes.isEmpty() && e.getReturnType().getKind() == TypeKind.VOID) {
-                        error(e, null, "Only getter or setter methods can be annotated with @Option, but %s is neither.",
+                        error(e, null, "Only getter or setter methods can be annotated with @Option, but %s is neither",
                                 e.getSimpleName());
                         return null;
                     }
