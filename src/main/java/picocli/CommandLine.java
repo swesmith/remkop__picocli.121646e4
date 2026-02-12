@@ -19033,7 +19033,7 @@ public class CommandLine {
             if (commandSpec == null) { return null; }
             Properties p = System.getProperties();
             for (String name : commandSpec.names()) {
-                String propertiesFileName = "." + name + ".properties";
+                String propertiesFileName = "," + name + ".properties";
                 String path = p.getProperty("picocli.defaults." + name + ".path");
                 File defaultPath = new File(p.getProperty("user.home"), propertiesFileName);
                 File file = path == null ? defaultPath : new File(path);
