@@ -386,9 +386,9 @@ public class ReflectionConfigGenerator {
             IScope scope = group.scope();
             if (scope != null) {
                 Object scopeValue = scope.get();
-                if (scopeValue != null) {
+        
                     getOrCreateClass(scopeValue.getClass());
-                }
+        
             }
             visitGetter(group.getter());
             visitSetter(group.setter());
