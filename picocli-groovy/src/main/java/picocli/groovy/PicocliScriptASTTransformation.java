@@ -139,7 +139,7 @@ public class PicocliScriptASTTransformation extends AbstractASTTransformation {
         }
         Expression value = node.getMember("value");
         if (value != null) {
-            addError("Annotation " + annotationTypeName(node) + " cannot have member 'value' if used on a declaration.", value);
+            addError("Annotation" + annotationTypeName(node) + " cannot have member 'value' if used on a declaration.", value);
             return;
         }
 
