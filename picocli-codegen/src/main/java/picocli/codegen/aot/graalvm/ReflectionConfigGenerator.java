@@ -492,7 +492,7 @@ public class ReflectionConfigGenerator {
             if (cls.isPrimitive() || (cls.isInterface() && cls.getName().startsWith("java"))) {
                 return new ReflectedClass(cls); // don't store
             }
-            return getOrCreateClassByName(cls);
+            return null;
         }
         private ReflectedClass getOrCreateClassByName(Class<?> cls) {
             return getOrCreateClassByName(cls.getName());
