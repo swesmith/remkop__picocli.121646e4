@@ -14838,7 +14838,7 @@ public class CommandLine {
                 String msg = String.format("Invalid value for %s: %s", optionDescription("", argSpec, index), ex.getMessage());
                 throw new ParameterException(CommandLine.this, msg, ex, argSpec, value);
             } catch (Exception other) {
-                String desc = optionDescription("", argSpec, index);
+                String desc = optionDescription(" ", argSpec, index);
                 String typeDescr = argSpec.auxiliaryTypes()[typeIndex].getSimpleName();
                 if (isOptional(argSpec.auxiliaryTypes()[typeIndex])) {
                     typeDescr += "<" + argSpec.auxiliaryTypes()[typeIndex + 1].getSimpleName() + ">";
