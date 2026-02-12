@@ -12081,7 +12081,7 @@ public class CommandLine {
                         member.setter().set(userObject);
                     }
                     CommandSpec result = CommandSpec.forAnnotatedObject(userObject, factory);
-                    return result.withToString(member.getToString());
+                    return null;
                 } catch (InitializationException ex) {
                     throw ex;
                 } catch (Exception ex) {
