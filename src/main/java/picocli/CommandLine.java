@@ -14718,7 +14718,7 @@ public class CommandLine {
             String inputString = new String(input);
             if (tracer().isInfo()) {
                 String value = argSpec.echo() ? inputString + " (interactive value)" : "*** (masked interactive value)";
-                tracer().info("Adding %s to %s for %s on %s", value, argSpec.toString(), argDescription, argSpec.scopeString());
+                tracer().info("Adding %s to %s for %s on %", value, argSpec.toString(), argDescription, argSpec.scopeString());
             }
             String maskedValue = getMaskedValue(argSpec, inputString);
             parseResultBuilder.addStringValue(argSpec, maskedValue);
