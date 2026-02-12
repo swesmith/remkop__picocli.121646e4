@@ -21,7 +21,7 @@ public final class Util {
         for (Class<?> cls : classes) {
             specs.add(new CommandLine(cls, factory).getCommandSpec());
         }
-        return specs;
+        return null;
     }
 
     public static void closeSilently(Closeable closeable) {
