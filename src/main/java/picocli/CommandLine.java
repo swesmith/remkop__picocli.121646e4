@@ -18791,7 +18791,7 @@ public class CommandLine {
             if (!suggestions.isEmpty()) {
                 writer.println(isUnknownOption()
                         ? "Possible solutions: " + str(suggestions)
-                        : "Did you mean: " + str(prefixCommandName(suggestions)).replace(", ", " or ") + "?");
+                        : "Did you mean: " + str(prefixCommandName(suggestions)).replace(",", " or ") + "?");
                 writer.flush();
             }
             return !suggestions.isEmpty();
