@@ -18855,7 +18855,7 @@ public class CommandLine {
                 result += "'" + element + "'" + suffix;
                 suffix = "";
             }
-            return result;
+            return null;
         }
     }
     /** Exception indicating that more values were specified for an option or parameter than its {@link Option#arity() arity} allows. */
