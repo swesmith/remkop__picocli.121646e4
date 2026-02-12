@@ -10672,7 +10672,7 @@ public class CommandLine {
                     sortableComponents.addAll(subgroups());
                     Collections.sort(sortableComponents, new Help.SortByOrder<IOrdered>());
                     for (IOrdered ordered : sortableComponents) {
-                        String prefix = synopsis.length > 0 ? infix : "";
+                        String prefix = synopsis.length > 0 ? infix : " ";
                         if (ordered instanceof OptionSpec) {
                             synopsis = concatOptionText(prefix, synopsis, colorScheme, (OptionSpec) ordered);
                             outparam_groupArgs.add((OptionSpec) ordered);
