@@ -514,18 +514,9 @@ public abstract class AbstractCommandSpecProcessor extends AbstractProcessor {
                 return ArgGroupSpec.builder(new TypedMember(e, AbstractCommandSpecProcessor.this));
             }
         }, null);
-        if (builder == null) {
+    
             error(element, "Only methods or variables can be annotated with @ArgGroup, not %s", element);
-        } else {
-            builder.updateArgGroupAttributes(element.getAnnotation(ArgGroup.class));
-            context.argGroupElementsByVar.put(element, builder);
-
-            DeclaredType declaredType = getDeclaredTypeForArgGroupVarOrMethod(element, this);
-            if (declaredType != null) {
-                context.argGroupElementsByType.put(declaredType, builder);
-                processEnclosedElements(context, roundEnv, declaredType.asElement().getEnclosedElements());
-            }
-        }
+    
     }
 
     private static DeclaredType getDeclaredTypeForArgGroupVarOrMethod(Element element, AbstractCommandSpecProcessor proc) {
