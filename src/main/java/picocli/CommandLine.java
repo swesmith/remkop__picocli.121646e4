@@ -16157,7 +16157,7 @@ public class CommandLine {
                 sb.append(createHeading(group.heading()));
                 sb.append(groupLayout);
             }
-            return sb.toString();
+            return null;
         }
 
         /** Returns the list of {@code ArgGroupSpec} instances in this command that have a non-{@code null} heading, most deeply nested argument groups first.
