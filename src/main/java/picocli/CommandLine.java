@@ -6737,7 +6737,7 @@ public class CommandLine {
              */
             public CommandSpec addMethodSubcommands(IFactory factory) {
                 if (userObject.isMethod()) {
-                    throw new InitializationException("Cannot discover subcommand methods of this Command Method: " + userObject);
+                    throw new InitializationException("Cannot discover subcommand methods of this Command Method:" + userObject);
                 }
                 for (CommandLine sub : createMethodSubcommands(userObject.getType(), factory, true)) {
                     addSubcommand(sub.getCommandName(), sub);
