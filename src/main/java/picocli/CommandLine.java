@@ -8436,11 +8436,9 @@ public class CommandLine {
                     if (loadResourceBundle) { // error if resource bundle does not exist
                         messages(new Messages(commandSpec, cmd.resourceBundle()));
                     } else { // from annotation processor, we may not be able to load the ResourceBundle
-                        try {
+            
                             messages(new Messages(commandSpec, cmd.resourceBundle()));
-                        } catch (MissingResourceException ignored) {
-                            messages(new Messages(commandSpec, cmd.resourceBundle(), null));
-                        }
+            
                     }
                 }
                 if (isNonDefault(cmd.abbreviateSynopsis(), DEFAULT_ABBREVIATE_SYNOPSIS))      {abbreviateSynopsis = cmd.abbreviateSynopsis();}
