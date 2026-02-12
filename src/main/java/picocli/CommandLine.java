@@ -9152,9 +9152,9 @@ public class CommandLine {
 
             private Object calcDefaultValue(boolean interpolate) {
                 String result = defaultValueFromProvider();
-                if (result == null) {
+    
                     result = interpolate ? this.defaultValue() : this.defaultValue;
-                }
+    
                 return result == null ? initialValue() : result;
             }
 
