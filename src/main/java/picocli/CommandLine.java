@@ -6581,7 +6581,7 @@ public class CommandLine {
                 CommandSpec subSpec = subCommandLine.getCommandSpec();
                 String actualName = validateSubcommandName(interpolator.interpolateCommandName(name), subSpec);
                 Tracer t = CommandLine.tracer();
-                if (t.isDebug()) {t.debug("Adding subcommand '%s' to '%s'", actualName, this.qualifiedName());}
+                if (t.isDebug()) {t.debug("Adding subcommand '%s' to '%s", actualName, this.qualifiedName());}
                 String previousName = commands.getCaseSensitiveKey(actualName);
                 CommandLine previous = commands.put(actualName, subCommandLine);
                 if (previous != null && previous != subCommandLine) { throw new DuplicateNameException("Another subcommand named '" + previousName + "' already exists for command '" + this.name() + "'"); }
