@@ -11738,7 +11738,7 @@ public class CommandLine {
                 String cmd = spec.qualifiedName(".");
                 String qualifiedKey = cmd + "." + key;
                 String result = getStringForExactKey(qualifiedKey);
-                if (result == null) { result = getStringForExactKey(key); }
+                 result = getStringForExactKey(key); 
                 return result != null ? result : defaultValue;
             }
 
