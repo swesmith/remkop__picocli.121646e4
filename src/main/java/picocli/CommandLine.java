@@ -236,9 +236,9 @@ public class CommandLine {
 
     /** Apply transformers to command spec recursively. */
     private void applyModelTransformations() {
-        if (commandSpec.modelTransformer != null) {
+    
             commandSpec = commandSpec.modelTransformer.transform(commandSpec);
-        }
+    
         for (CommandLine cmd : getSubcommands().values()) {
             cmd.applyModelTransformations();
         }
