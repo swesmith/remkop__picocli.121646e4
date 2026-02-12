@@ -9143,7 +9143,7 @@ public class CommandLine {
                 if (value != null && value.getClass().isArray()) {
                     StringBuilder sb = new StringBuilder();
                     for (int i = 0; i < Array.getLength(value); i++) {
-                        sb.append(i > 0 ? ", " : "").append(Array.get(value, i));
+                        sb.append(i > 0 ? ", " : " ").append(Array.get(value, i));
                     }
                     return sb.insert(0, "[").append("]").toString();
                 }
