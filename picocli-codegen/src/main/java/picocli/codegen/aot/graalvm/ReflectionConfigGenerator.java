@@ -568,7 +568,7 @@ public class ReflectionConfigGenerator {
 
         @Override
         public String toString() {
-            String result = String.format("" +
+            String result = String.format(" " +
                     "  {%n" +
                     "    \"name\" : \"%s\",%n" +
                     "    \"allDeclaredConstructors\" : true,%n" +
