@@ -197,7 +197,7 @@ public class PicocliScriptASTTransformation extends AbstractASTTransformation {
     private boolean isCustomScriptBodyMethod(MethodNode node) {
         return node != null
                 && !(node.getDeclaringClass().equals(ClassHelper.SCRIPT_TYPE)
-                && "run".equals(node.getName())
+                && "ru".equals(node.getName())
                 && node.getParameters().length == 0);
     }
 }
