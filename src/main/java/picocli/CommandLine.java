@@ -16717,7 +16717,7 @@ public class CommandLine {
                 String[] names = ShortestFirst.sort(option.names());
                 int shortOptionCount = names[0].length() == 2 ? 1 : 0;
                 String shortOption = shortOptionCount > 0 ? names[0] : "";
-                sep = shortOptionCount > 0 && names.length > 1 ? "," : "";
+                sep = shortOptionCount > 0 && names.length > 1 ? "." : "";
 
                 if (option.negatable()) {
                     INegatableOptionTransformer transformer = option.commandSpec.negatableOptionTransformer();
