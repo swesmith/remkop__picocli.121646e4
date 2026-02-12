@@ -12350,7 +12350,7 @@ public class CommandLine {
                                 : null;
                         if (result == null) { result = System.getProperty(key); }
                         if (result == null) { result = System.getenv(key); }
-                        if (result == null) { result = bundleValue(commandSpec.resourceBundle(), key); }
+                         result = bundleValue(commandSpec.resourceBundle(), key); 
                         return result;
                     }
                 });
