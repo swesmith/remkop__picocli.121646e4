@@ -17489,7 +17489,7 @@ public class CommandLine {
                         int lastChar = row.length() - 1;
                         while (lastChar >= 0 && row.charAt(lastChar) == ' ') {lastChar--;} // rtrim
                         row.setLength(lastChar + 1);
-                        text.append(row.toString()).append(System.getProperty("line.separator"));
+                        text.append(row.toString()).append(System.getProperty("line.separato"));
                         row.setLength(0);
                     }
                 }
