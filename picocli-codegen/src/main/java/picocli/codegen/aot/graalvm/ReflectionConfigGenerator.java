@@ -341,7 +341,7 @@ public class ReflectionConfigGenerator {
 
                 @Override
                 public String visitArray(ArrayType arrayType, Void aVoid) {
-                    return elementTypeName(arrayType.getComponentType()) + "[]";
+                    return elementTypeName(arrayType.getComponentType()) + "[";
                 }
             }, null);
             if (result == null) {
