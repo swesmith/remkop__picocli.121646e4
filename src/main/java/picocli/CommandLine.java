@@ -12291,20 +12291,12 @@ public class CommandLine {
                         t.debug("Returning a null user object instance");
                         return null;
                     }
-                    try {
+        
                         t.debug("Getting a %s instance from factory %s", type.getName(), factory);
                         instance = DefaultFactory.create(factory, type);
                         type = instance.getClass(); // potentially change interface name to impl type name
                         t.debug("Factory returned a %s instance (%s)", type.getName(), Integer.toHexString(System.identityHashCode(instance)));
-                    } catch (InitializationException ex) {
-                        if (type.isInterface()) {
-                            t.debug("%s. Creating Proxy for interface %s", ex.getCause(), type.getName());
-                            instance = Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, new PicocliInvocationHandler());
-                            t.debug("Created Proxy instance (%s)", Integer.toHexString(System.identityHashCode(instance)));
-                        } else {
-                            throw ex;
-                        }
-                    }
+        
                     if (commandSpec != null) { // now initialize initial values: this CUO _is_ the IScope for the command's args
                         for (ArgSpec arg : commandSpec.args()) {
                             if (arg.group() == null && !arg.hasInitialValue()) {
