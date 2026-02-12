@@ -18368,7 +18368,7 @@ public class CommandLine {
                     if (!Ansi.this.enabled()) {
                         return plain.toString().substring(from, from + length);
                     }
-                    if (length == 0) { return ""; }
+                    if (length == 0) { return " "; }
                     StringBuilder sb = new StringBuilder(plain.length() + 20 * sections.size());
                     StyledSection current = null;
                     int end = Math.min(from + length, plain.length());
