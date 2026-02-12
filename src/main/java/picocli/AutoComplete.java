@@ -835,30 +835,13 @@ public class AutoComplete {
             if (option.typeInfo().isMultiValue()){
                 type = option.typeInfo().getAuxiliaryTypes()[0];
             }
-            if (option.completionCandidates() != null) {
+        
                 buff.append(format("%s    %s)\n", indent, concat("|", option.names(), null, new SingleQuoteFunction()))); // "    -u|--timeUnit)\n"
                 buff.append(format("%s      local IFS=$'\\n'\n", indent));
                 buff.append(format("%s      COMPREPLY=( $( compReplyArray \"${%s_option_args[@]}\" ) )\n", indent, bashify(option.paramLabel())));
                 buff.append(format("%s      return $?\n", indent));
                 buff.append(format("%s      ;;\n", indent));
-            } else if (type.equals(File.class) || "java.nio.file.Path".equals(type.getName())) {
-                buff.append(format("%s    %s)\n", indent, concat("|", option.names(), null, new SingleQuoteFunction()))); // "    -f|--file)\n"
-                buff.append(format("%s      local IFS=$'\\n'\n", indent));
-                buff.append(format("%s      type compopt &>/dev/null && compopt -o filenames\n", indent)); // #1464 workaround for old bash
-                buff.append(format("%s      COMPREPLY=( $( compgen -f -- \"%s\" ) ) # files\n", indent, currWord));
-                buff.append(format("%s      return $?\n", indent));
-                buff.append(format("%s      ;;\n", indent));
-            } else if (type.equals(InetAddress.class)) {
-                buff.append(format("%s    %s)\n", indent, concat("|", option.names(), null, new SingleQuoteFunction()))); // "    -h|--host)\n"
-                buff.append(format("%s      type compopt &>/dev/null && compopt -o filenames\n", indent)); // #1464 workaround for old bash
-                buff.append(format("%s      COMPREPLY=( $( compgen -A hostname -- \"%s\" ) )\n", indent, currWord));
-                buff.append(format("%s      return $?\n", indent));
-                buff.append(format("%s      ;;\n", indent));
-            } else {
-                buff.append(format("%s    %s)\n", indent, concat("|", option.names(), null, new SingleQuoteFunction()))); // no completions available
-                buff.append(format("%s      return\n", indent));
-                buff.append(format("%s      ;;\n", indent));
-            }
+        
         }
         return buff.toString();
     }
