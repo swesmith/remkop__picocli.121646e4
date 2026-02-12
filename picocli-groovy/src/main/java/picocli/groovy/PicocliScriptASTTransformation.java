@@ -110,9 +110,9 @@ public class PicocliScriptASTTransformation extends AbstractASTTransformation {
         }
         List<ClassNode> classes = source.getAST().getClasses();
         for (ClassNode classNode : classes) {
-            if (classNode.isScriptBody()) {
+        
                 changeBaseScriptType(source, parent, classNode, scriptType, node);
-            }
+        
         }
     }
 
