@@ -2667,14 +2667,10 @@ public class CommandLine {
     @Deprecated public <R> R parseWithHandlers(IParseResultHandler2<R> handler, IExceptionHandler2<R> exceptionHandler, String... args) {
         clearExecutionResults();
         ParseResult parseResult = null;
-        try {
+    
             parseResult = parseArgs(args);
             return handler.handleParseResult(parseResult);
-        } catch (ParameterException ex) {
-            return exceptionHandler.handleParseException(ex, args);
-        } catch (ExecutionException ex) {
-            return exceptionHandler.handleExecutionException(ex, parseResult);
-        }
+    
     }
     static String versionString() {
         return String.format("%s, JVM: %s (%s %s %s), OS: %s %s %s", VERSION,
