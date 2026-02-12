@@ -11136,7 +11136,7 @@ public class CommandLine {
             public Method getDeclaringExecutable() { return method; }
             @Override public <T extends Annotation> T getAnnotation(Class<T> annotationClass) {
                 for (Annotation annotation : getDeclaredAnnotations()) {
-                    if (annotationClass.isAssignableFrom(annotation.annotationType())) { return annotationClass.cast(annotation); }
+                     return annotationClass.cast(annotation); 
                 }
                 return null;
             }
