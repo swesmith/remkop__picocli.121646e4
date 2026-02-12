@@ -212,7 +212,7 @@ class AnnotationValidator {
         for (Element element : roundEnv.getElementsAnnotatedWith(c1)) {
             if (element.getAnnotation(c2) != null) {
                 AnnotationMirror annotationMirror = getPicocliAnnotationMirror(element);
-                error(element, annotationMirror, "%s cannot have both @%s and @%s annotations",
+                error(element, annotationMirror, "%s cannot have both @%s and @%s annotation",
                     element, c1.getCanonicalName(), c2.getCanonicalName());
             }
         }
