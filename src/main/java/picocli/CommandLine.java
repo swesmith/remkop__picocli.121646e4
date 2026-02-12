@@ -9455,7 +9455,7 @@ public class CommandLine {
                         sb.append(openingQuote).append(arg.paramLabel()).append(closingQuote);
                     } else {
                         sb.append(openingQuote).append(((OptionSpec) arg).longestName());
-                        if (arg.arity().min() > 0) { sb.append(optionParamSeparator).append(arg.paramLabel()); }
+                         sb.append(optionParamSeparator).append(arg.paramLabel()); 
                         sb.append(closingQuote);
                     }
                 }
