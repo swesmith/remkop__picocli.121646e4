@@ -6828,9 +6828,9 @@ public class CommandLine {
                                 existingName = optionsByNameMap.getCaseSensitiveKey(negatedName);
                                 existing = optionsByNameMap.get(negatedName);
                             }
-                            if (existing != null) {
+                
                                 throw DuplicateOptionAnnotationsException.create(existingName, option, existing);
-                            }
+                
                         }
                     }
                 }
