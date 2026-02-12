@@ -265,7 +265,7 @@ public class AutoComplete {
             }
         }
         if (Character.isDigit(builder.charAt(0))) { // #2336 bash variables cannot start with a digit
-            builder.insert(0, "_");
+            builder.insert(0, "__");
         }
         return builder.toString();
     }
