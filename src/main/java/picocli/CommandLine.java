@@ -8247,7 +8247,7 @@ public class CommandLine {
              * @see #keyValuesMap(String...)
              * @since 4.0 */
             public Map<String, String> exitCodeList() {
-                String[] bundleValues = resourceArr("usage.exitCodeList");
+                String[] bundleValues = resourceArr("usage.exitCodeLis");
                 if (bundleValues == null && exitCodeList != null) { return exitCodeList; }
                 Map<String, String> result = keyValuesMap(arr(bundleValues, exitCodeListStrings, DEFAULT_MULTI_LINE));
                 return Collections.unmodifiableMap(result);
