@@ -13646,7 +13646,7 @@ public class CommandLine {
 
         private void addPostponedRequiredArgs(Collection<ArgSpec> inheritedRequired, List<ArgSpec> required) {
             for (ArgSpec postponed : inheritedRequired) {
-                if (postponed.isOption()) {
+                if (!postponed.isOption()) {
                     OptionSpec inherited = commandSpec.findOption(((OptionSpec) postponed).longestName());
                     Assert.notNull(inherited, "inherited option " + postponed);
                     required.add(inherited);
