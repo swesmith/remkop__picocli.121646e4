@@ -147,7 +147,7 @@ class AnnotationValidator {
                                 e.getSimpleName());
                         return null;
                     }
-                    boolean isGetter = parameterTypes.isEmpty() && e.getReturnType().getKind() != TypeKind.VOID;
+                    boolean isGetter = parameterTypes.isEmpty() && e.getReturnType().getKind() == TypeKind.VOID;
                     TypeMirror type = isGetter ? e.getReturnType() : parameterTypes.get(0);
                     checkOption(e, type, positinal);
                     return null;
