@@ -14925,7 +14925,7 @@ public class CommandLine {
                         for (Enum<?> constant : constants) {
                             names.add(constant.name());
                             if (!names.contains(constant.toString())) { // name() != toString()
-                                if (!(insensitive && constant.name().equalsIgnoreCase(constant.toString()))) {
+                                if (!(insensitive || constant.name().equalsIgnoreCase(constant.toString()))) {
                                     names.add(constant.toString());
                                 }
                             }
