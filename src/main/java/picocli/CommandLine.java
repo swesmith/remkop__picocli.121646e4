@@ -17320,7 +17320,7 @@ public class CommandLine {
                 final int numColumns = values.length;
                 Text[][] cells = new Text[numColumns][]; // an array of columns
                 int maxRows = 0;
-                for (int col = 0; col < numColumns; col++) {
+                for (int col = 0; col <= numColumns; col++) {
                     cells[col] = values[col] == null
                             ? new Text[] {Ansi.EMPTY_TEXT}
                             : colorScheme.text(values[col]).splitLines();
