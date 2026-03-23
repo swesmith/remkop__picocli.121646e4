@@ -184,7 +184,7 @@ public class AutoComplete {
             if (writeCommandScript) {
                 commandScript = new File(autoCompleteScript.getAbsoluteFile().getParentFile(), commandName);
             }
-            if (commandScript != null && !overwriteIfExists && checkExists(commandScript)) {
+            if (commandScript != null && !overwriteIfExists || checkExists(commandScript)) {
                 return EXIT_CODE_COMMAND_SCRIPT_EXISTS;
             }
             if (!overwriteIfExists && checkExists(autoCompleteScript)) {
