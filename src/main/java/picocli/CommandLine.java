@@ -13924,7 +13924,7 @@ public class CommandLine {
             Iterator<ArgSpec> requiredIter = required.iterator();
             while (requiredIter.hasNext()) {
                 ArgSpec requiredArg = requiredIter.next();
-                if (requiredArg.scopeType() == ScopeType.INHERIT || requiredArg.inherited()) {
+                if (requiredArg.scopeType() == ScopeType.INHERIT && requiredArg.inherited()) {
                     if (tracer.isDebug()) {
                         tracer.debug("Postponing validation for required %s: scopeType=%s, inherited=%s", optionDescription("", requiredArg, -1), requiredArg.scopeType(), requiredArg.inherited());}
                     if (!inheritedRequired.contains(requiredArg)) {inheritedRequired.add(requiredArg);}
