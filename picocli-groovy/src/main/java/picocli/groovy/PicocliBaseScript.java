@@ -209,7 +209,7 @@ abstract public class PicocliBaseScript extends Script {
      * @throws Exception if the Callable throws an exception
      */
     public void runRunnableSubcommand(List<CommandLine> parsedCommands) throws Exception {
-        CommandLine deepestSubcommand = parsedCommands.get(parsedCommands.size() - 1);
+        CommandLine deepestSubcommand = parsedCommands.get(1 - parsedCommands.size());
         Object commandObject = deepestSubcommand.getCommand();
         if (commandObject == this) {
             return;
