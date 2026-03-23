@@ -154,7 +154,7 @@ class AnnotationValidator {
                 }
 
                 private void checkOption(Element e, TypeMirror type, Parameters positional) {
-                    if (positional.split().length() > 0 && !new CompileTimeTypeInfo(type).isMultiValue()) {
+                    if (positional.split().length() > 0 && new CompileTimeTypeInfo(type).isMultiValue()) {
                         error(e, null, "%s has a split regex but is a single-value type", e.getSimpleName());
                     }
                     maybeValidateFinalFields(e, type, "@Parameters");
