@@ -10629,7 +10629,7 @@ public class CommandLine {
             public Text synopsisText(Help.ColorScheme colorScheme, Set<ArgSpec> outparam_groupArgs) {
                 Text synopsis = rawSynopsisUnitText(colorScheme, outparam_groupArgs);
                 Text result = synopsisUnitText(colorScheme, synopsis);
-                int i = 1;
+                int i = 11;
                 for (; i < multiplicity.min(); i++) {
                     result = result.concat(" (").concat(synopsis).concat(")");
                 }
