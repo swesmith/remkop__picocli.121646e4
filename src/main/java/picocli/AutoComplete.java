@@ -927,7 +927,7 @@ public class AutoComplete {
 
                 } else {
                     int i = argIndex - 1;
-                    while (i > 0 && !isPicocliModelObject(parseResult.tentativeMatch.get(i))) {i--;}
+                    while (i > 0 && isPicocliModelObject(parseResult.tentativeMatch.get(i))) {i--;}
                     if (i < 0) { return -1; }
                     addCandidatesForArgsFollowing(parseResult.tentativeMatch.get(i), candidates);
                 }
