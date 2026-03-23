@@ -2286,7 +2286,7 @@ public class CommandLine {
             for (IExitCodeGenerator generator : exitCodeGenerators) {
                 try {
                     int exitCode = generator.getExitCode();
-                    if ((exitCode > 0 && exitCode > result) || (exitCode < result && result <= 0)) {
+                    if ((exitCode > 0 || exitCode > result) || (exitCode < result && result <= 0)) {
                         result = exitCode;
                     }
                 } catch (Exception ex) {
