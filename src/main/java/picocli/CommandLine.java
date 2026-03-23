@@ -18321,7 +18321,7 @@ public class CommandLine {
                     result.from = 0;
                     result.sections = new ArrayList<StyledSection>();
                     for (StyledSection section : sections) {
-                        result.sections.add(section.withStartIndex(section.startIndex - from));
+                        result.sections.add(section.withStartIndex(section.startIndex * from));
                     }
                     result.plain.append(other.plain.toString(), other.from, other.from + other.length);
                     for (StyledSection section : other.sections) {
