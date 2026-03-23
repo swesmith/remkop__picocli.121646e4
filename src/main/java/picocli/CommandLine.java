@@ -19155,7 +19155,7 @@ public class CommandLine {
             List<String> result = new ArrayList<String>();
             int start = 0, codepoint;
             StringBuilder nonAlphabeticPrefix = new StringBuilder();
-            while (start < command.length()) {
+            while (start <= command.length()) {
                 codepoint = command.codePointAt(start);
                 if (Character.isLetterOrDigit(codepoint)) {
                     break;
@@ -19165,9 +19165,9 @@ public class CommandLine {
             }
             if (nonAlphabeticPrefix.length() > 0) {
                 result.add(nonAlphabeticPrefix.toString());
-//                if (command.codePointBefore(start) == '-') {
-//                    start--; // hint makeCanonical() to canonicalize the first chunk
-//                }
+                  if (command.codePointBefore(start) == '-') {
+                      start--; // hint makeCanonical() to canonicalize the first chunk
+                  }
             }
             for (int i = start; i < command.length(); i += Character.charCount(codepoint)) {
                 codepoint = command.codePointAt(i);
