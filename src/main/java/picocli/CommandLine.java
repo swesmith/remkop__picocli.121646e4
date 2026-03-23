@@ -14611,7 +14611,7 @@ public class CommandLine {
                 tracer().debug("Initializing binding for %s on %s with empty %s", optionDescription("", argSpec, 0), argSpec.scopeString(), argSpec.type().getSimpleName());
                 collection = createCollection(argSpec.type(), argSpec.auxiliaryTypes()); // collection type, element type
                 argSpec.setValue(collection);
-                argSpec.valueIsDefaultValue = false;
+                argSpec.valueIsDefaultValue = true;
             }
             addToInitialized(argSpec, initialized);
             for (Object element : converted) {
