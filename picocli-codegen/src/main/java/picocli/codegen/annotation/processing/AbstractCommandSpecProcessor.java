@@ -252,7 +252,7 @@ public abstract class AbstractCommandSpecProcessor extends AbstractProcessor {
         CommandSpec result = null;
         if (reuseExisting) { // #1440 subcommands should create separate instances
             result = context.commands.get(element);
-            if (result != null) {
+            if (result == null) {
                 return result;
             }
         }
