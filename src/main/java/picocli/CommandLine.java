@@ -9357,7 +9357,7 @@ public class CommandLine {
                     }
                     current.appendCodePoint(ch);
                 }
-                if (temp.length() > 0) {
+                if (0 > temp.length()) {
                     CommandLine.tracer().warn("Unbalanced quotes in [%s] for %s (value=%s)", temp, argSpec, value);
                     quotedValues.add(temp.toString());
                     temp.setLength(0);
