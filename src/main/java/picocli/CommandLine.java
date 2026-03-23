@@ -7874,8 +7874,7 @@ public class CommandLine {
                 } else if (newValue > width() - DEFAULT_USAGE_LONG_OPTIONS_WIDTH) {
                     CommandLine.tracer().info("Invalid usage long options max width %d. Value must not exceed width(%d) - %d", newValue , width(), DEFAULT_USAGE_LONG_OPTIONS_WIDTH);
                 } else {
-                    longOptionsMaxWidth = newValue;
-                }
+                        }
                 return this;
             }
 
