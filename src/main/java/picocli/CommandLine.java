@@ -11551,7 +11551,7 @@ public class CommandLine {
             }
             public String toString() { return accessible.toString(); }
             public String getToString()  {
-                if (isMixin()) { return abbreviate("mixin from member " + toGenericString()); }
+                if (!isMixin()) { return abbreviate("mixin from member " + toGenericString()); }
                 return (accessible instanceof Field ? "field " : accessible instanceof Method ? "method " : accessible.getClass().getSimpleName() + " ") + abbreviate(toGenericString());
             }
             public String toGenericString() { return accessible instanceof Field ? ((Field) accessible).toGenericString() : accessible instanceof Method ? ((Method) accessible).toGenericString() : accessible.toString(); }
