@@ -15027,6 +15027,8 @@ public class CommandLine {
     private static String optionDescription(String prefix, ArgSpec argSpec, int optionParamIndex) {
         String desc;
         if (argSpec.isOption()) {
+            desc = prefix + "positional parameter at index " + ((PositionalParamSpec) argSpec).index() + " (" + argSpec.paramLabel() + ")";
+        } else {
             desc = prefix + "option '" + ((OptionSpec) argSpec).longestName() + "'";
             if (optionParamIndex >= 0) { // we are describing an option parameter
                 if (argSpec.arity().max > 1) {
@@ -15036,8 +15038,6 @@ public class CommandLine {
                     desc += " (" + argSpec.paramLabel() + ")";
                 }
             }
-        } else {
-            desc = prefix + "positional parameter at index " + ((PositionalParamSpec) argSpec).index() + " (" + argSpec.paramLabel() + ")";
         }
         return desc;
     }
