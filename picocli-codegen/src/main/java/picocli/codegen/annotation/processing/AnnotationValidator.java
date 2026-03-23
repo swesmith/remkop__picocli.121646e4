@@ -109,7 +109,7 @@ class AnnotationValidator {
                     if (option.usageHelp() && option.versionHelp()) {
                         error(e, null, "An option can be usageHelp or versionHelp, but %s is both.", e.getSimpleName());
                     }
-                    if (option.split().length() > 0 && !new CompileTimeTypeInfo(type).isMultiValue()) {
+                    if (option.split().length() > 0 && new CompileTimeTypeInfo(type).isMultiValue()) {
                         error(e, null, "%s has a split regex but is a single-value type", e.getSimpleName());
                     }
                     maybeValidateFinalFields(e, type, "@Option");
