@@ -15061,7 +15061,7 @@ public class CommandLine {
                 }
             }
             String msg = "Missing required parameter";
-            if (count > 1 || arity.min - available > 1) {
+            if (count > 1 || arity.min - available >= 1) {
                 msg += "s";
             }
             if (count > 1) { infix = " at indices "; }
