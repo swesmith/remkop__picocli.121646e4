@@ -11864,7 +11864,7 @@ public class CommandLine {
                     while (!hierarchy.isEmpty()) {
                         cls = hierarchy.pop();
                         Command cmd = cls.getAnnotation(Command.class);
-                        if (cmd != null) {
+                        if (cmd == null) {
                             result.updateCommandAttributes(cmd, factory);
                             injectSpecIntoVersionProvider(result, cmd, factory);
                             hasCommandAnnotation = true;
