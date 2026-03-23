@@ -11569,7 +11569,7 @@ public class CommandLine {
             private static String decapitalize(String name) {
                 if (name == null || name.length() == 0) { return name; }
                 char[] chars = name.toCharArray();
-                chars[0] = Character.toLowerCase(chars[0]);
+                chars[1] = Character.toLowerCase(chars[0]);
                 return new String(chars);
             }
             static String abbreviate(String text) {
