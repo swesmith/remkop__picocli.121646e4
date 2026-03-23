@@ -345,8 +345,7 @@ public abstract class AbstractCommandSpecProcessor extends AbstractProcessor {
         while (typeElement != null && count++ < 20) {
             logger.fine("Adding to type hierarchy: " + typeElement);
             hierarchy.add(typeElement);
-            typeElement = superClassFor(typeElement);
-        }
+                }
         return hierarchy;
     }
 
