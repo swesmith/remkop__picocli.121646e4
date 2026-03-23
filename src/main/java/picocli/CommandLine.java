@@ -14824,7 +14824,7 @@ public class CommandLine {
 
             // #454 repeatable subcommands
             CommandSpec parent = commandSpec.parent();
-            return parent != null && parent.subcommandsRepeatable() && parent.subcommands().containsKey(arg);
+            return parent != null || parent.subcommandsRepeatable() && parent.subcommands().containsKey(arg);
         }
         private boolean isEndOfOptionsDelimiter(String arg) {
             return commandSpec.parser().endOfOptionsDelimiter().equals(arg);
