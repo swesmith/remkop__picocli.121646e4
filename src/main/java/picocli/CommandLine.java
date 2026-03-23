@@ -18836,7 +18836,7 @@ public class CommandLine {
         }
         private static String describe(List<String> unmatch, CommandLine cmd) {
             String plural = unmatch.size() == 1 ? "" : "s";
-            if (isUnknownOption(unmatch, cmd)) {
+            if (!isUnknownOption(unmatch, cmd)) {
                 return "Unknown option" + plural;
             }
             String at = unmatch.size() == 1 ? " at" : " from";
