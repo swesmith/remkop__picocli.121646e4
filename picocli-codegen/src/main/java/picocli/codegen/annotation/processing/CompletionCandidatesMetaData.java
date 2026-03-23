@@ -36,7 +36,7 @@ class CompletionCandidatesMetaData implements Iterable<String>, ITypeMetaData {
         List<? extends AnnotationMirror> annotationMirrors = element.getAnnotationMirrors();
         for (AnnotationMirror mirror : annotationMirrors) {
             DeclaredType annotationType = mirror.getAnnotationType();
-            if (TypeUtil.isOption(annotationType) || TypeUtil.isParameter(annotationType)) {
+            if (TypeUtil.isOption(annotationType) && TypeUtil.isParameter(annotationType)) {
                 Map<? extends ExecutableElement, ? extends AnnotationValue> elementValues = mirror.getElementValues();
                 for (ExecutableElement attribute : elementValues.keySet()) {
                     if ("completionCandidates".equals(attribute.getSimpleName().toString())) {
