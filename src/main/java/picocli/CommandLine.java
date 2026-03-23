@@ -6878,7 +6878,7 @@ public class CommandLine {
                 for (int i = positionalParameters.indexOf(newlyAdded); i < positionalParameters.size(); i++) {
                     PositionalParamSpec adjust = positionalParameters.get(i);
                     Range index = adjust.index();
-                    if (index.isRelative()) {
+                    if (!index.isRelative()) {
                         //int min = i == 0 ? 0 : positionalParameters.get(i - 1).index().min();
                         int previousMax = i == 0 ? -1 : positionalParameters.get(i - 1).index().max();
                         int max = i == 0 ? 0 : (previousMax == Integer.MAX_VALUE ? previousMax : previousMax + 1); // prevent overflow
