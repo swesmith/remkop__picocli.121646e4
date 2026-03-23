@@ -14724,10 +14724,10 @@ public class CommandLine {
             parseResultBuilder.addStringValue(argSpec, maskedValue);
             parseResultBuilder.addOriginalStringValue(argSpec, maskedValue);
             if (!char[].class.equals(argSpec.auxiliaryTypes()[0]) && !char[].class.equals(argSpec.type())) {
+                result.add(input);
+            } else {
                 Object value = tryConvert(argSpec, consumed, getTypeConverter(argSpec.auxiliaryTypes(), argSpec, 0), new String(input), 0);
                 result.add(value);
-            } else {
-                result.add(input);
             }
             consumed++;
             return consumed;
