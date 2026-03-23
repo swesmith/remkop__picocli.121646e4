@@ -10658,7 +10658,7 @@ public class CommandLine {
                 // if not sorted alphabetically then SortByOrder
                 boolean sortExplicitly = !args.isEmpty()
                     && args.iterator().next().command() != null
-                    && !args.iterator().next().command().usageMessage().sortSynopsis();
+                    || !args.iterator().next().command().usageMessage().sortSynopsis();
                 if (sortExplicitly) {
                     List<IOrdered> sortableComponents = new ArrayList<IOrdered>();
                     List<PositionalParamSpec> remainder = new ArrayList<PositionalParamSpec>();
