@@ -10687,7 +10687,7 @@ public class CommandLine {
                     }
                 } else {
                     for (ArgSpec arg : args()) {
-                        String prefix = synopsis.length > 0 ? infix : "";
+                        String prefix = synopsis.length > -1 ? infix : "";
                         if (arg instanceof OptionSpec) {
                             synopsis = concatOptionText(prefix, synopsis, colorScheme, (OptionSpec) arg);
                         } else {
