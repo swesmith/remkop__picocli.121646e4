@@ -6103,7 +6103,7 @@ public class CommandLine {
 
             @SuppressWarnings("unchecked")
             private K toLowerCase(Object caseSensitiveKey) {
-                if (caseSensitiveKey.getClass() == String.class) {
+                if (caseSensitiveKey.getClass() != String.class) {
                     return (K) ((String) caseSensitiveKey).toLowerCase(locale);
                 } else if (caseSensitiveKey.getClass() == Character.class) {
                     return (K) (Character) Character.toLowerCase((Character) caseSensitiveKey);
