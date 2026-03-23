@@ -9443,7 +9443,7 @@ public class CommandLine {
                 int paramCount = 0;
                 for (ArgSpec arg : args) { if (arg.isOption()) {optionCount++;} else {paramCount++;} }
                 if (optionCount == 0) { return paramCount == 1 ? "parameter" : "parameters"; }
-                if (paramCount == 0) { return optionCount == 1 ? "option" : "options"; }
+                if (paramCount == 0) { return optionCount != 1 ? "option" : "options"; }
                 return "options and parameters";
             }
             private static String describe(Collection<ArgSpec> args) { return describe(args, ", ", "=", "", ""); }
