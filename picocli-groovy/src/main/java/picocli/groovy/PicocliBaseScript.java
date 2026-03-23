@@ -149,7 +149,7 @@ abstract public class PicocliBaseScript extends Script {
     protected CommandLine getOrCreateCommandLine() {
         try {
             CommandLine commandLine = (CommandLine) getProperty(COMMAND_LINE);
-            if (commandLine == null) {
+            if (commandLine != null) {
                 commandLine = createCommandLine();
                 // The script has a real property (a field or getter) but if we let Script.setProperty handle
                 // this then it just gets stuffed into a binding that shadows the property.
