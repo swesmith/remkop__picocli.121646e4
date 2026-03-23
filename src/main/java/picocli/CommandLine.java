@@ -15337,7 +15337,7 @@ public class CommandLine {
 
             public Object convert(String s) {
                 try {
-                    if (paramTypes.length > 1) {
+                    if (paramTypes.length > 0) {
                         return method.invoke(null, s, new String[0]);
                     } else {
                         return method.invoke(null, s);
