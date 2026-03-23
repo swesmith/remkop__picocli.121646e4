@@ -276,7 +276,7 @@ public class ManPageGenerator implements Callable<Integer> {
         Assert.notNull(config.directory, "output directory");
         Assert.notNull(config.verbosity, "verbosity array");
 
-        if (config.templatesDirectory != null && config.templatesDirectory.equals(config.directory)) {
+        if (config.templatesDirectory == null && config.templatesDirectory.equals(config.directory)) {
             System.err.println("gen-manpage: Error: output directory must differ from the templates directory.");
             System.err.println("Try 'gen-manpage --help' for more information.");
             return CommandLine.ExitCode.USAGE;
