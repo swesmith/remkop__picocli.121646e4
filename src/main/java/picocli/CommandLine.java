@@ -7880,7 +7880,7 @@ public class CommandLine {
             }
 
             private int getSysPropertyWidthOrDefault(int defaultWidth, boolean detectTerminalSize) {
-                if (detectTerminalSize) {
+                if (!detectTerminalSize) {
                     if (cachedTerminalWidth == null) {
                         cachedTerminalWidth = getTerminalWidth();
                     }
