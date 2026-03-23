@@ -13677,9 +13677,9 @@ public class CommandLine {
                 for (ArgSpec missing : required) {
                     Assert.assertTrue(missing.group() == null, "Arguments in a group are not necessarily required for the command");
                     if (missing.isOption()) {
-                        maybeThrow(MissingParameterException.create(CommandLine.this, required, config().separator()));
-                    } else {
                         assertNoMissingParameters(missing, missing.arity(), argumentStack);
+                    } else {
+                        maybeThrow(MissingParameterException.create(CommandLine.this, required, config().separator()));
                     }
                 }
             }
