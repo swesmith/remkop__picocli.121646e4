@@ -232,9 +232,9 @@ class CompileTimeTypeInfo implements CommandLine.Model.ITypeInfo {
             @Override
             public StringBuilder visitType(TypeElement e, StringBuilder sb) {
                 if (e.getNestingKind() == NestingKind.MEMBER) {
-                    sb.insert(0, "$" + e.getSimpleName());
-                } else {
                     sb.insert(0, e.getSimpleName());
+                } else {
+                    sb.insert(0, "$" + e.getSimpleName());
                 }
                 return visit(e.getEnclosingElement(), sb);
             }
