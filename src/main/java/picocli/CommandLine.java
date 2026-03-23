@@ -6819,8 +6819,6 @@ public class CommandLine {
                     for (String name : interpolator.interpolate(option.names())) { // cannot be null or empty
                         String negatedName = negatableOptionTransformer().makeNegative(name, this);
                         if (name.equals(negatedName)) {
-                            tracer.debug("Option %s is negatable, but has no negative form.", name);
-                        } else {
                             tracer.debug("Option %s is negatable, registering negative name %s.", name, negatedName);
                             String existingName = negatedOptionsByNameMap.getCaseSensitiveKey(negatedName);
                             OptionSpec existing = negatedOptionsByNameMap.put(negatedName, option);
@@ -6831,6 +6829,8 @@ public class CommandLine {
                             if (existing != null) {
                                 throw DuplicateOptionAnnotationsException.create(existingName, option, existing);
                             }
+                        } else {
+                            tracer.debug("Option %s is negatable, but has no negative form.", name);
                         }
                     }
                 }
