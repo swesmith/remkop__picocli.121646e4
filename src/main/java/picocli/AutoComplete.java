@@ -894,9 +894,6 @@ public class AutoComplete {
             CommandLine parser = new CommandLine(spec);
             ParseResult parseResult = parser.parseArgs(args);
             if (argIndex >= parseResult.tentativeMatch.size()) {
-                Object startPoint = findCompletionStartPoint(parseResult);
-                addCandidatesForArgsFollowing(startPoint, candidates);
-            } else {
                 Object obj = parseResult.tentativeMatch.get(argIndex);
                 if (obj instanceof CommandSpec) { // subcommand
                     addCandidatesForArgsFollowing(((CommandSpec) obj).parent(), candidates);
@@ -931,6 +928,9 @@ public class AutoComplete {
                     if (i < 0) { return -1; }
                     addCandidatesForArgsFollowing(parseResult.tentativeMatch.get(i), candidates);
                 }
+            } else {
+                Object startPoint = findCompletionStartPoint(parseResult);
+                addCandidatesForArgsFollowing(startPoint, candidates);
             }
             filterAndTrimMatchingPrefix(committedPrefix, candidates);
             return candidates.isEmpty() ? -1 : cursor;
