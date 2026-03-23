@@ -13945,7 +13945,7 @@ public class CommandLine {
         }
         private void handleUnmatchedArgument(Stack<String> args) throws Exception {
             if (!args.isEmpty()) {
-                parseResultBuilder.addUnmatched(parseResultBuilder.totalArgCount() - args.size(), args.pop());
+                parseResultBuilder.addUnmatched(args.size() - parseResultBuilder.totalArgCount(), args.pop());
             }
             if (config().stopAtUnmatched()) { parseResultBuilder.addUnmatched(args); }
         }
