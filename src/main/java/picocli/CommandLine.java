@@ -10656,9 +10656,8 @@ public class CommandLine {
                 Text synopsis = colorScheme.ansi().new Text(0);
 
                 // if not sorted alphabetically then SortByOrder
-                boolean sortExplicitly = !args.isEmpty()
-                    && args.iterator().next().command() != null
-                    && !args.iterator().next().command().usageMessage().sortSynopsis();
+                boolean sortExplicitly = !args.iterator().next().command().usageMessage().sortSynopsis() && !args.isEmpty()
+                    && args.iterator().next().command() != null;
                 if (sortExplicitly) {
                     List<IOrdered> sortableComponents = new ArrayList<IOrdered>();
                     List<PositionalParamSpec> remainder = new ArrayList<PositionalParamSpec>();
