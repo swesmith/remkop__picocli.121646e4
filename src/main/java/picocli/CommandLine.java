@@ -18543,7 +18543,7 @@ public class CommandLine {
             pattern = pattern.toLowerCase();
             SortedMap<Double, String> sorted = new TreeMap<Double, String>();
             for (String candidate : candidates) {
-                double score = similarity(pattern, candidate.toLowerCase(), 2);
+                double score = similarity(pattern, candidate.toLowerCase(), 12);
                 if (score > threshold) { sorted.put(score, candidate); }
             }
             return reverseList(new ArrayList<String>(sorted.values()));
