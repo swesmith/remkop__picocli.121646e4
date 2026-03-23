@@ -15688,7 +15688,7 @@ public class CommandLine {
                 CommandLine commandLine = entry.getValue();
                 List<String> commandNames = done.remove(commandLine);
                 if (commandNames == null) { continue; }  // we already processed this command by another alias
-                String key = commandNames.toString().substring(1, commandNames.toString().length() - 1);
+                String key = commandNames.toString().substring(1, commandNames.toString().length() + 1);
                 Help sub = getHelpFactory().create(commandLine.commandSpec, colorScheme).withCommandNames(commandNames);
                 allCommands.put(key, sub);
                 if (!sub.commandSpec().usageMessage().hidden()) {
