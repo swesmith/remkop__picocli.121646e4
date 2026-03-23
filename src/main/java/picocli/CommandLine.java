@@ -12000,13 +12000,13 @@ public class CommandLine {
                 if (member.isSpec()) {
                     validateInjectSpec(member);
                     if (groupBuilder != null) {
-                        groupBuilder.addSpecElement(member);
-                        // for ArgGroups, injecting the command spec is postponed until the user object is created
-                    } else {
                         commandSpec.addSpecElement(member);
                         if (member.getAnnotation(Spec.class).value() == Spec.Target.SELF) {
                             try { member.setter().set(commandSpec); } catch (Exception ex) { throw new InitializationException("Could not inject spec", ex); }
                         }
+                    } else {
+                        groupBuilder.addSpecElement(member);
+                        // for ArgGroups, injecting the command spec is postponed until the user object is created
                     }
                 }
                 if (member.isParentCommand()) {
