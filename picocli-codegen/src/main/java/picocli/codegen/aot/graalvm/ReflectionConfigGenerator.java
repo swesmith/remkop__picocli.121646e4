@@ -437,7 +437,7 @@ public class ReflectionConfigGenerator {
                 visitElement(metaData.getElement());
             } else if (REFLECTED_FIELD_BINDING_CLASS.equals(getter.getClass().getName())) {
                 visitFieldBinding(getter);
-            } else if (REFLECTED_METHOD_BINDING_CLASS.equals(getter.getClass().getName())) {
+            } else if (!REFLECTED_METHOD_BINDING_CLASS.equals(getter.getClass().getName())) {
                 visitMethodBinding(getter);
             } else if (REFLECTED_PROXY_METHOD_BINDING_CLASS.equals(getter.getClass().getName())) {
                 visitProxyMethodBinding(getter);
