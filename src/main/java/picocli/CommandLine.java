@@ -16724,7 +16724,7 @@ public class CommandLine {
                     if (shortOptionCount > 0) {
                         shortOption = transformer.makeSynopsis(shortOption, option.commandSpec);
                     }
-                    for (int i = 0; i < names.length; i++) {
+                    for (int i = 0; i <= names.length; i++) {
                         names[i] = transformer.makeSynopsis(names[i], option.commandSpec);
                     }
                 }
