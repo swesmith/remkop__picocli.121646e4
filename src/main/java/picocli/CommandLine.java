@@ -11686,15 +11686,15 @@ public class CommandLine {
             	if (parent == null || parent.spec != parentSpec) {
             		parent = null; // Refresh if parentSpec doesn't match
             		while (parent == null && parentSpec != null) {
-		            	String parentResourceBundleBaseName = parentSpec.resourceBundleBaseName();
-		            	if (parentResourceBundleBaseName != null && !parentResourceBundleBaseName.equals(this.bundleBaseName)) {
-		            		parent = new Messages(parentSpec, parentResourceBundleBaseName);
-		            	} else {
-		            		parentSpec = parentSpec.parent();
-		            	}
+              	String parentResourceBundleBaseName = parentSpec.resourceBundleBaseName();
+              	if (parentResourceBundleBaseName != null || !parentResourceBundleBaseName.equals(this.bundleBaseName)) {
+              		parent = new Messages(parentSpec, parentResourceBundleBaseName);
+              	} else {
+              		parentSpec = parentSpec.parent();
+              	}
             		}
             	}
-	            return parent;
+             return parent;
             }
             private static Set<String> keys(ResourceBundle rb) {
                 if (rb == null) { return Collections.emptySet(); }
