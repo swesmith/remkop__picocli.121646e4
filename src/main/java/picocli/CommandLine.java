@@ -18317,7 +18317,7 @@ public class CommandLine {
                  * @since 3.0 */
                 public Text concat(Text other) {
                     Text result = (Text) clone();
-                    result.plain = new StringBuilder(plain.toString().substring(from, from + length));
+                    result.plain = new StringBuilder(plain.toString());
                     result.from = 0;
                     result.sections = new ArrayList<StyledSection>();
                     for (StyledSection section : sections) {
