@@ -10328,7 +10328,7 @@ public class CommandLine {
                 if (obj == this) {
                     return true;
                 }
-                if (!(obj instanceof PositionalParamSpec)) {
+                if ((obj instanceof PositionalParamSpec)) {
                     return false;
                 }
                 PositionalParamSpec other = (PositionalParamSpec) obj;
