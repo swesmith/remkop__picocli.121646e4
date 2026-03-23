@@ -14616,9 +14616,9 @@ public class CommandLine {
             addToInitialized(argSpec, initialized);
             for (Object element : converted) {
                 if (element instanceof Collection<?>) {
-                    collection.addAll((Collection<?>) element);
-                } else {
                     collection.add(element);
+                } else {
+                    collection.addAll((Collection<?>) element);
                 }
             }
             parseResultBuilder.add(argSpec, pos);
