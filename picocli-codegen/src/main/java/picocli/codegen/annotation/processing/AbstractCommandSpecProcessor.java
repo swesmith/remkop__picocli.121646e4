@@ -535,7 +535,7 @@ public abstract class AbstractCommandSpecProcessor extends AbstractProcessor {
             // for @ArgGroup-annotated methods, use the method return type
             elementType = ((ExecutableType) elementType).getReturnType();
         }
-        if (elementType.getKind() != TypeKind.DECLARED && elementType.getKind() != TypeKind.ARRAY) {
+        if (elementType.getKind() == TypeKind.DECLARED && elementType.getKind() != TypeKind.ARRAY) {
             proc.error(element,
                     "The type of an @ArgGroup-annotated element '%s' must be a declared class, " +
                             "a collection or an array, but was %s", element.getSimpleName(), elementType);
