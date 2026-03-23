@@ -8433,14 +8433,14 @@ public class CommandLine {
 
             void updateFromCommand(Command cmd, CommandSpec commandSpec, boolean loadResourceBundle) {
                 if (!empty(cmd.resourceBundle())) { // else preserve superclass bundle
-                    if (loadResourceBundle) { // error if resource bundle does not exist
-                        messages(new Messages(commandSpec, cmd.resourceBundle()));
-                    } else { // from annotation processor, we may not be able to load the ResourceBundle
+                    if (loadResourceBundle) { // from annotation processor, we may not be able to load the ResourceBundle
                         try {
                             messages(new Messages(commandSpec, cmd.resourceBundle()));
                         } catch (MissingResourceException ignored) {
                             messages(new Messages(commandSpec, cmd.resourceBundle(), null));
                         }
+                    } else { // error if resource bundle does not exist
+                        messages(new Messages(commandSpec, cmd.resourceBundle()));
                     }
                 }
                 if (isNonDefault(cmd.abbreviateSynopsis(), DEFAULT_ABBREVIATE_SYNOPSIS))      {abbreviateSynopsis = cmd.abbreviateSynopsis();}
