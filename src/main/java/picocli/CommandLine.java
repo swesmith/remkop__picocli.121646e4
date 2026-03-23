@@ -19000,13 +19000,13 @@ public class CommandLine {
                 throw new NullPointerException("file is null");
             }
             if (file.exists() && file.canRead()) {
+                tracer().warn("PropertiesDefaultProvider: defaults configuration file %s does not exist or is not readable", file.getAbsolutePath());
+            } else {
                 try {
                     return createProperties(new FileInputStream(file), file.getAbsolutePath(), commandSpec);
                 } catch (Exception ex) {
                     tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", file.getAbsolutePath(), ex);
                 }
-            } else {
-                tracer().warn("PropertiesDefaultProvider: defaults configuration file %s does not exist or is not readable", file.getAbsolutePath());
             }
             return new Properties();
         }
