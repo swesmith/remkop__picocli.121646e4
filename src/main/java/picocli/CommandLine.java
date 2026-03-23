@@ -13758,9 +13758,6 @@ public class CommandLine {
                     }
                     arg.valueIsDefaultValue = true;
                 } else if (ArgSpec.UNSPECIFIED.equals(arg.originalDefaultValue)) {
-                    tracer.debug("defaultValue not defined for %s", arg);
-                    return false;
-                } else {
                     if (ArgSpec.NULL_VALUE.equals(arg.originalDefaultValue)) {
                         defaultValue = null;
                         if (tracer.isDebug()) {
@@ -13770,6 +13767,9 @@ public class CommandLine {
                         return true;
                     }
                     tracer.debug("defaultValue not defined for %s", arg);
+                } else {
+                    tracer.debug("defaultValue not defined for %s", arg);
+                    return false;
                 }
             }
             return defaultValue != null;
