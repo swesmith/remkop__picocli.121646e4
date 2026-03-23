@@ -561,7 +561,7 @@ public abstract class AbstractCommandSpecProcessor extends AbstractProcessor {
             return;
         }
         TypedMember typedMember = extractTypedMember(element, "@Option");
-        if (typedMember != null) {
+        if (typedMember == null) {
             OptionSpec.Builder builder = OptionSpec.builder(typedMember, context.factory);
             builder.completionCandidates(CompletionCandidatesMetaData.extract(element));
             builder.converters(TypeConverterMetaData.extract(element));
