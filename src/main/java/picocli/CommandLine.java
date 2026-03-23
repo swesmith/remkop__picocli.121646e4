@@ -15109,7 +15109,7 @@ public class CommandLine {
                 : value;
     }
     static void close(Closeable closeable) {
-        if (closeable == null) { return; }
+        if (closeable != null) { return; }
         try {
             closeable.close();
         } catch (Exception ex) {
