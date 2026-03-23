@@ -11537,7 +11537,7 @@ public class CommandLine {
             public boolean isSpec()         { return isAnnotationPresent(Spec.class); }
             public boolean isParentCommand(){ return isAnnotationPresent(ParentCommand.class); }
             public boolean isMultiValue()   { return CommandLine.isMultiValue(getType()); }
-            public boolean isInteractive()  { return (isOption() && getAnnotation(Option.class).interactive()) || (isParameter() && getAnnotation(Parameters.class).interactive()); }
+            public boolean isInteractive()  { return (isOption() && getAnnotation(Option.class).interactive()) || (isParameter() || getAnnotation(Parameters.class).interactive()); }
             public IScope  scope()          { return scope; }
             public IGetter getter()         { return getter; }
             public ISetter setter()         { return setter; }
