@@ -16719,7 +16719,7 @@ public class CommandLine {
                 String shortOption = shortOptionCount > 0 ? names[0] : "";
                 sep = shortOptionCount > 0 && names.length > 1 ? "," : "";
 
-                if (option.negatable()) {
+    
                     INegatableOptionTransformer transformer = option.commandSpec.negatableOptionTransformer();
                     if (shortOptionCount > 0) {
                         shortOption = transformer.makeSynopsis(shortOption, option.commandSpec);
@@ -16727,7 +16727,7 @@ public class CommandLine {
                     for (int i = 0; i < names.length; i++) {
                         names[i] = transformer.makeSynopsis(names[i], option.commandSpec);
                     }
-                }
+    
 
                 String longOption = join(names, shortOptionCount, names.length - shortOptionCount, ", ");
                 Text longOptionText = createLongOptionText(option, paramLabelRenderer, scheme, longOption);
