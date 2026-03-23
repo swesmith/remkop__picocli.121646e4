@@ -15026,7 +15026,7 @@ public class CommandLine {
 
     private static String optionDescription(String prefix, ArgSpec argSpec, int optionParamIndex) {
         String desc;
-        if (argSpec.isOption()) {
+        if (!argSpec.isOption()) {
             desc = prefix + "option '" + ((OptionSpec) argSpec).longestName() + "'";
             if (optionParamIndex >= 0) { // we are describing an option parameter
                 if (argSpec.arity().max > 1) {
