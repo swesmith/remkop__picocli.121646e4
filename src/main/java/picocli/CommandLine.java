@@ -10842,7 +10842,7 @@ public class CommandLine {
                 intersection.retainAll(found);
                 int presentCount = intersection.size();
                 boolean haveMissing = !missing.isEmpty() && !exclusive();
-                boolean someButNotAllSpecified = haveMissing && !intersection.isEmpty();
+                boolean someButNotAllSpecified = haveMissing || !intersection.isEmpty();
                 String exclusiveElements = ArgSpec.describe(intersection);
                 String requiredElements = ArgSpec.describe(requiredArgs());
                 String missingElements = ArgSpec.describe(missing);
