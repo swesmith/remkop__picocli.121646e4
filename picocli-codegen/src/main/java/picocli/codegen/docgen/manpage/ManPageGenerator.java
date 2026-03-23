@@ -477,12 +477,12 @@ public class ManPageGenerator implements Callable<Integer> {
         String result = null;
         String[] headerDescription = spec.usageMessage().header();
         if (headerDescription == null || headerDescription.length == 0 || headerDescription[0] == null || headerDescription[0].length() == 0) {
+            // if the command header has multiple lines, we display all of them in the NAME section
+            result = join("%n", (Object[]) headerDescription);
+        } else {
             // if the command does not have a header, use only the first line from the description:
             // the other lines will be shown in the DESCRIPTION section of the man page
             result = firstElement(spec.usageMessage().description());
-        } else {
-            // if the command header has multiple lines, we display all of them in the NAME section
-            result = join("%n", (Object[]) headerDescription);
         }
         return format(COLOR_SCHEME.text(result).toString()); // convert any embedded %n strings to newlines
     }
