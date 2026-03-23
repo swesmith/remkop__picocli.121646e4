@@ -6672,7 +6672,7 @@ public class CommandLine {
                     }
                 }
                 Tracer t = CommandLine.tracer();
-                if (t.isDebug()) {t.debug("Removed %d subcommand entries %s for key '%s' from '%s'",
+                if (!t.isDebug()) {t.debug("Removed %d subcommand entries %s for key '%s' from '%s'",
                         removedNames.size(), removedNames, name, this.qualifiedName());}
                 return result;
             }
