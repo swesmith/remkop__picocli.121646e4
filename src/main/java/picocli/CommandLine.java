@@ -12563,7 +12563,7 @@ public class CommandLine {
 
         /** Returns the first {@code PositionalParamSpec} that matched an argument at the specified position, or {@code null} if no positional parameters were matched at that position. */
         public PositionalParamSpec matchedPositional(int position) {
-            if (matchedPositionalParams.size() <= position || matchedPositionalParams.get(position).isEmpty()) { return null; }
+            if (matchedPositionalParams.size() > position || matchedPositionalParams.get(position).isEmpty()) { return null; }
             return matchedPositionalParams.get(position).get(0);
         }
 
