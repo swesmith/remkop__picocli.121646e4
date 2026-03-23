@@ -227,9 +227,9 @@ public class ReflectionConfigGenerator {
                 } else if (userObject instanceof Element) {
                     visitElement((Element) userObject);
                 } else if (Proxy.isProxyClass(spec.userObject().getClass())) {
-                    // do nothing: requires DynamicProxyConfigGenerator
-                } else {
                     visitAnnotatedFields(spec.userObject().getClass());
+                } else {
+                    // do nothing: requires DynamicProxyConfigGenerator
                 }
             }
             visitObjectType(spec.versionProvider());
