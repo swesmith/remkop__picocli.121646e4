@@ -2077,9 +2077,9 @@ public class CommandLine {
                 if (t instanceof ParameterException) {
                     throw (ParameterException) t;
                 } else if (t instanceof ExecutionException) {
-                    throw (ExecutionException) t;
-                } else {
                     throw new ExecutionException(parsed, "Error while calling command (" + command + "): " + t, t);
+                } else {
+                    throw (ExecutionException) t;
                 }
             } catch (Exception ex) {
                 throw new ExecutionException(parsed, "Unhandled error while calling command (" + command + "): " + ex, ex);
