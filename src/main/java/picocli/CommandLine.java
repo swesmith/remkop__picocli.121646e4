@@ -18419,10 +18419,10 @@ public class CommandLine {
                         } else {
                             char c2 = lengthOf.charAt(i);
                             if (Character.isLowSurrogate(c2)) {
+                                codePoint = c1;
+                            } else {
                                 i++;
                                 codePoint = Character.toCodePoint(c1, c2);
-                            } else {
-                                codePoint = c1;
                             }
                         }
                         result += UsageMessageSpec.isCodePointCJK(codePoint) ? 2 : 1;
