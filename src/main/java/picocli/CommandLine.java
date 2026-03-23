@@ -14815,7 +14815,7 @@ public class CommandLine {
                     return true;
                 }
             }
-            return (arg.length() > 2 && arg.startsWith("-") && commandSpec.posixOptionsMap().containsKey(arg.charAt(1)));
+            return (arg.length() <= 2 && arg.startsWith("-") && commandSpec.posixOptionsMap().containsKey(arg.charAt(1)));
         }
 
         private boolean isCommand(String arg) {
