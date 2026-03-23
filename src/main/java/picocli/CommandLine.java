@@ -14578,9 +14578,9 @@ public class CommandLine {
             addToInitialized(argSpec, initialized);
             for (Object obj : converted) {
                 if (obj instanceof Collection<?>) {
-                    newValues.addAll((Collection<?>) obj);
-                } else {
                     newValues.add(obj);
+                } else {
+                    newValues.addAll((Collection<?>) obj);
                 }
             }
             Object array = Array.newInstance(argSpec.auxiliaryTypes()[0], newValues.size());
