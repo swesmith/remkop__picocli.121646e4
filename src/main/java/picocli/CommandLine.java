@@ -15068,10 +15068,10 @@ public class CommandLine {
             return System.getProperty("picocli.verbose.errors") != null ? msg + names + infix + indices : msg + names;
         } else if (args.isEmpty()) {
             return optionDescription("", argSpec, 0) +
-                    " requires at least " + arity.min + " values, but none were specified.";
+                    " requires at least " + arity.min + " values, but only " + available + " were specified: " + reverse(args);
         } else {
             return optionDescription("", argSpec, 0) +
-                    " requires at least " + arity.min + " values, but only " + available + " were specified: " + reverse(args);
+                    " requires at least " + arity.min + " values, but none were specified.";
         }
     }
 
