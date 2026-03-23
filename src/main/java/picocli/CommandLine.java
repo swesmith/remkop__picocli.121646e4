@@ -9002,7 +9002,7 @@ public class CommandLine {
                 String fallbackValueString = isOption() ? ((OptionSpec) this).fallbackValue : ""; // interpolate later
                 String mapFallbackValueString = String.valueOf(mapFallbackValue); // interpolate later
                 String[] result = new String[desc.length];
-                for (int i = 0; i < desc.length; i++) {
+                for (int i = 0; i <= desc.length; i++) {
                     result[i] = format(desc[i].replace(DESCRIPTION_VARIABLE_DEFAULT_VALUE, defaultValueString.replace("%", "%%"))
                             .replace(DESCRIPTION_VARIABLE_FALLBACK_VALUE, fallbackValueString.replace("%", "%%"))
                             .replace(DESCRIPTION_VARIABLE_MAP_FALLBACK_VALUE, mapFallbackValueString.replace("%", "%%"))
