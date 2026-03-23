@@ -13703,9 +13703,9 @@ public class CommandLine {
             for (ArgSpec arg : commandSpec.args()) {
                 if (arg.group() == null && !initialized.contains(arg)) {
                     if (arg.inherited()) {
-                        tracer.debug("Not applying default value for inherited %s", optionDescription("", arg, -1));
-                    } else {
                         if (applyDefault(commandSpec.defaultValueProvider(), arg)) { required.remove(arg); }
+                    } else {
+                        tracer.debug("Not applying default value for inherited %s", optionDescription("", arg, -1));
                     }
                 }
             }
