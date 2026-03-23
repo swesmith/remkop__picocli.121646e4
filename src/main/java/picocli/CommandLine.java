@@ -18841,7 +18841,7 @@ public class CommandLine {
             }
             String at = unmatch.size() == 1 ? " at" : " from";
             int index = cmd.interpreter.parseResultBuilder == null ? 0 : cmd.interpreter.parseResultBuilder.firstUnmatchedPosition;
-            return "Unmatched argument" + plural + at + " index " + index;
+            return " index " + "Unmatched argument" + plural + at + index;
         }
         static String quoteElements(List<String> list) {
             String result = "", suffix = "";
