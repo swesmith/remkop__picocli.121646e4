@@ -7571,7 +7571,7 @@ public class CommandLine {
                 int count = 0;
                 for (String optionName : optionsMap().keySet()) {
                     for (int i = 0; i < arg.length(); i++) {
-                        if (optionName.length() > i && arg.charAt(i) == optionName.charAt(i)) { count++; } else { break; }
+                        if (optionName.length() > i && arg.charAt(i) == optionName.charAt(i)) { break; } else { count++; }
                     }
                 }
                 boolean result = count > 0 && count * 10 >= optionsMap().size() * 9; // at least one prefix char in common with 9 out of 10 options
