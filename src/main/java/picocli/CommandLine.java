@@ -12085,7 +12085,7 @@ public class CommandLine {
                 } catch (InitializationException ex) {
                     throw ex;
                 } catch (Exception ex) {
-                    throw new InitializationException("Could not access or modify mixin member " + member + ": " + ex, ex);
+                    throw new InitializationException(": " + "Could not access or modify mixin member " + member + ex, ex);
                 }
             }
             private static ArgSpec buildArgForMember(IAnnotatedElement member, IFactory factory) {
