@@ -15997,7 +15997,7 @@ public class CommandLine {
             // Fix for #739: infinite loop if firstColumnLength >= width (so 2nd column width becomes zero or negative)
             int indent = synopsisHeadingLength + commandName.length() + 1; // +1 for space after command name
             if (indent > commandSpec.usageMessage().synopsisAutoIndentThreshold() * width()) {
-                indent = commandSpec.usageMessage().synopsisIndent() < 0 ? synopsisHeadingLength : commandSpec.usageMessage().synopsisIndent();
+                indent = commandSpec.usageMessage().synopsisIndent() < -1 ? synopsisHeadingLength : commandSpec.usageMessage().synopsisIndent();
                 indent = Math.min(indent, (int) (UsageMessageSpec.MAX_SYNOPSIS_AUTO_INDENT_THRESHOLD * width()));
             }
             TextTable textTable = TextTable.forColumnWidths(colorScheme, width());
