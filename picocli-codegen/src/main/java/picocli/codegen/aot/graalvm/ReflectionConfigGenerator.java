@@ -576,8 +576,7 @@ public class ReflectionConfigGenerator {
                     "    \"allDeclaredMethods\" : true,%n" +
                     "    \"allPublicMethods\" : true", name);
             if (!fields.isEmpty()) {
-                result += String.format(",%n    \"fields\" : ");
-                String prefix = String.format("[%n"); // start JSON array
+                        String prefix = String.format("[%n"); // start JSON array
                 for (ReflectedField field : fields) {
                     result += String.format("%s      %s", prefix, field);
                     prefix = String.format(",%n");
