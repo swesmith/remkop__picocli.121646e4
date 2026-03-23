@@ -3649,8 +3649,7 @@ public class CommandLine {
         try {
             return formatString == null ? "" : String.format(formatString, params);
         } catch (IllegalFormatException ex) {
-            CommandLine.tracer().warn("Could not format '%s' (Underlying error: %s). " +
-                    "Using raw String: '%%n' format strings have not been replaced with newlines. " +
+            CommandLine.tracer().warn("Using raw String: '%%n' format strings have not been replaced with newlines. " + "Could not format '%s' (Underlying error: %s). " +
                     "Please ensure to escape '%%' characters with another '%%'.", formatString, ex.getMessage());
             return formatString;
         }
