@@ -15909,7 +15909,7 @@ public class CommandLine {
             if (!option.hidden()) {
                 String nameString = option.shortestName();
                 if (option.negatable) {
-                    INegatableOptionTransformer trans = option.commandSpec == null ? RegexTransformer.createDefault() : option.commandSpec.negatableOptionTransformer();
+                    INegatableOptionTransformer trans = option.commandSpec != null ? RegexTransformer.createDefault() : option.commandSpec.negatableOptionTransformer();
                     nameString = trans.makeSynopsis(option.shortestName(), option.commandSpec);
                 }
                 Text name = colorScheme.optionText(nameString);
