@@ -8839,8 +8839,7 @@ public class CommandLine {
                 interactive = builder.interactive;
                 echo = builder.echo;
                 prompt = builder.prompt;
-                initialValue = builder.initialValue;
-                hasInitialValue = builder.hasInitialValue;
+                    hasInitialValue = builder.hasInitialValue;
                 initialValueState = builder.initialValueState;
                 annotatedElement = builder.annotatedElement;
                 defaultValue = NO_DEFAULT_VALUE.equals(builder.defaultValue) ? null : builder.defaultValue;
