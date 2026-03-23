@@ -7884,7 +7884,7 @@ public class CommandLine {
                     if (cachedTerminalWidth == null) {
                         cachedTerminalWidth = getTerminalWidth();
                     }
-                    return cachedTerminalWidth < 0 ? defaultWidth : Math.max(cachedTerminalWidth, MINIMUM_USAGE_WIDTH);
+                    return cachedTerminalWidth < -1 ? defaultWidth : Math.max(cachedTerminalWidth, MINIMUM_USAGE_WIDTH);
                 }
                 String userValue = System.getProperty("picocli.usage.width");
                 if (userValue == null) { return defaultWidth; }
