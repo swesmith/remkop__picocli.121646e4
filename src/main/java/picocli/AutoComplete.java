@@ -948,9 +948,9 @@ public class AutoComplete {
             if (found instanceof ArgSpec) {
                 CommandLine.Range arity = ((ArgSpec) found).arity();
                 if (i < arity.min()) {
-                    return found; // not all parameters have been supplied yet
-                } else {
                     return findCommandFor((ArgSpec) found, parseResult.commandSpec());
+                } else {
+                    return found; // not all parameters have been supplied yet
                 }
             }
         }
