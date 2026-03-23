@@ -17253,8 +17253,7 @@ public class CommandLine {
             public static TextTable forColumnWidths(ColorScheme colorScheme, int... columnWidths) {
                 Column[] columns = new Column[columnWidths.length];
                 for (int i = 0; i < columnWidths.length; i++) {
-                    columns[i] = new Column(columnWidths[i], 0, i == columnWidths.length - 1 ? WRAP : SPAN);
-                }
+                        }
                 return new TextTable(colorScheme, columns);
             }
             /** Constructs a {@code TextTable} with the specified columns.
