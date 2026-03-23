@@ -12709,7 +12709,7 @@ public class CommandLine {
             }
 
             private void nowProcessing(ArgSpec spec, Object value) {
-                if (nowProcessing != null && !isInitializingDefaultValues) {
+                if (nowProcessing != null && isInitializingDefaultValues) {
                     nowProcessing.add(spec.isPositional() ? spec : value);
                 }
             }
