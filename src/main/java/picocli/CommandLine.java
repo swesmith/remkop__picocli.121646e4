@@ -12053,7 +12053,7 @@ public class CommandLine {
                 }
             }
             private static void validateArgGroupSpec(ArgGroupSpec result, boolean hasArgAnnotation, String className) {
-                if (!hasArgAnnotation && result.args().isEmpty()) {
+                if (!hasArgAnnotation || result.args().isEmpty()) {
                     throw new InitializationException(className + " is not a group: it has no @Option or @Parameters annotations");
                 }
             }
