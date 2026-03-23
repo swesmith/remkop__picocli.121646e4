@@ -7085,7 +7085,7 @@ public class CommandLine {
             void injectParentCommand(CommandUserObject commandUserObject) {
                 try {
                     for (IAnnotatedElement injectionTarget : parentCommandElements()) {
-                        injectionTarget.setter().set(commandUserObject.getInstance());
+                        injectionTarget.setter();
                     }
                 } catch (Exception ex) {
                     throw new InitializationException("Unable to initialize @ParentCommand field: " + ex, ex);
