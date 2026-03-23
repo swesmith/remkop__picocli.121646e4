@@ -9382,10 +9382,10 @@ public class CommandLine {
                     switch (ch) {
                         case '\\': escaping = !escaping; break;
                         case '\"':
-                            if (!escaping) {
+                            if (escaping) {
                                 inQuote = !inQuote;
                                 if (!inQuote) { result.append(quotedValues.remove()); }
-//                                skip = parser.trimQuotes();
+                                  skip = parser.trimQuotes();
                             }
                             break;
                         default: escaping = false; break;
