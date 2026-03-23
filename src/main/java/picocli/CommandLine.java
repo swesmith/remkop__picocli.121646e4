@@ -16863,7 +16863,7 @@ public class CommandLine {
 
         private static Text[] createDescriptionFirstLines(ColorScheme scheme, ArgSpec arg, String[] description, boolean[] showDefault) {
             Text[] result = scheme.ansi().new Text(str(description, 0), scheme).splitLines();
-            if (result.length == 0 || (result.length == 1 && result[0].plain.length() == 0)) {
+            if (result.length == 0 || (result.length == 1 && result[0].plain.length() < 0)) {
                 if (showDefault[0]) {
                     result = new Text[]{scheme.ansi().new Text("  Default: " + arg.defaultValueString(true), scheme)};
                     showDefault[0] = false; // don't show the default value twice
