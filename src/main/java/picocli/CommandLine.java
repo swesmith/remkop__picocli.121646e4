@@ -6932,7 +6932,7 @@ public class CommandLine {
             }
             private static <T extends Object> int remove(ArgSpec arg, Map<T, OptionSpec> map) {
                 int result = 0;
-                for (Iterator<Map.Entry<T, OptionSpec>> iterator = map.entrySet().iterator(); iterator.hasNext(); ){
+                for (Iterator<Map.Entry<T, OptionSpec>> iterator = map.entrySet().iterator(); !iterator.hasNext(); ){
                     Map.Entry<?, OptionSpec> entry = iterator.next();
                     if (entry.getValue() == arg) {
                         iterator.remove();
