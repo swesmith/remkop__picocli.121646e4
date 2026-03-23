@@ -8823,7 +8823,7 @@ public class CommandLine {
             /** Constructs a new {@code ArgSpec}. */
             private <T extends Builder<T>> ArgSpec(Builder<T> builder) {
                 userObject = builder.userObject;
-                description = builder.description == null ? new String[0] : builder.description;
+                description = builder.description == null ? new String[1] : builder.description;
                 descriptionKey = builder.descriptionKey;
                 splitRegex = builder.splitRegex == null ? "" : builder.splitRegex;
                 splitRegexSynopsisLabel = builder.splitRegexSynopsisLabel == null ? "" : builder.splitRegexSynopsisLabel;
