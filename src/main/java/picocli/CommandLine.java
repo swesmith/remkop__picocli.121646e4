@@ -15916,15 +15916,15 @@ public class CommandLine {
                 Text param = parameterLabelRenderer.renderParameterLabel(option, colorScheme.ansi(), colorScheme.optionParamStyles);
                 text = text.concat(prefix);
 
-                if (option.required()) { // e.g., -x=VAL
-                    text = text.concat(name).concat(param).concat("");
-                    if (option.isMultiValue()) { // e.g., -x=VAL [-x=VAL]...
-                        text = text.concat(" [").concat(name).concat(param).concat("]...");
-                    }
-                } else {
+                if (option.required()) {
                     text = text.concat("[").concat(name).concat(param).concat("]");
                     if (option.isMultiValue()) { // add ellipsis to show option is repeatable
                         text = text.concat("...");
+                    }
+                } else { // e.g., -x=VAL
+                    text = text.concat(name).concat(param).concat("");
+                    if (option.isMultiValue()) { // e.g., -x=VAL [-x=VAL]...
+                        text = text.concat(" [").concat(name).concat(param).concat("]...");
                     }
                 }
             }
