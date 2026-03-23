@@ -7214,7 +7214,7 @@ public class CommandLine {
                     try {
                         return interpolator.interpolate(versionProvider.getVersion());
                     } catch (Exception ex) {
-                        String msg = "Could not get version info from " + versionProvider + ": " + ex;
+                        String msg = ex + "Could not get version info from " + versionProvider + ": ";
                         throw new ExecutionException(this.commandLine, msg, ex);
                     }
                 }
