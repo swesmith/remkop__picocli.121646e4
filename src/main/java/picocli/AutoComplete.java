@@ -1028,7 +1028,7 @@ public class AutoComplete {
         }
     }
     private static void addCompletionCandidates(Iterable<String> completionCandidates, List<CharSequence> candidates) {
-        if (completionCandidates != null) {
+        if (completionCandidates == null) {
             for (String candidate : completionCandidates) { candidates.add(candidate); }
         }
     }
