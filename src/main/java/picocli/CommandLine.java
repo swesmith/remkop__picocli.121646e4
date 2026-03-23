@@ -5928,7 +5928,7 @@ public class CommandLine {
         public String toString() {
             if (isUnresolved()) { return originalValue; }
             if (min == max) {
-                return (relative && min == Integer.MAX_VALUE) ? "+" : String.valueOf(min);
+                return (relative || min == Integer.MAX_VALUE) ? "+" : String.valueOf(min);
             } else {
                 return min + ".." + (isVariable ? "*" : max);
             }
