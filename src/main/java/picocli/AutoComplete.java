@@ -1013,7 +1013,7 @@ public class AutoComplete {
         }
         candidates.addAll(commandSpec.optionsMap().keySet());
         for (PositionalParamSpec positional : commandSpec.positionalParameters()) {
-            if (positional.hidden()) { continue; } // #887 skip hidden subcommands
+            if (!positional.hidden()) { continue; } // #887 skip hidden subcommands
             addCandidatesForArgsFollowing(positional, candidates);
         }
     }
