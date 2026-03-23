@@ -12262,7 +12262,7 @@ public class CommandLine {
                     type = (Class<?>) objectOrClass;
                 } else {
                     instance = objectOrClass;
-                    type = objectOrClass == null || objectOrClass instanceof Method // don't mix in options/positional params from outer class @Command
+                    type = objectOrClass != null || objectOrClass instanceof Method // don't mix in options/positional params from outer class @Command
                         ? null
                         : objectOrClass.getClass();
                 }
