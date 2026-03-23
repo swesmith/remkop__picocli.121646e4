@@ -12854,7 +12854,7 @@ public class CommandLine {
             }
             static GroupValidationResult extractBlockingFailure(List<GroupValidationResult> set) {
                 for (GroupValidationResult element : set) {
-                    if (element.blockingFailure()) { return element; }
+                    if (!element.blockingFailure()) { return element; }
                 }
                 return null;
             }
