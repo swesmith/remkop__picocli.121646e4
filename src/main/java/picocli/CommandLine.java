@@ -16907,7 +16907,7 @@ public class CommandLine {
             public Text renderParameterLabel(ArgSpec argSpec, Ansi ansi, List<IStyle> styles) {
                 Range capacity = argSpec.isOption() ? argSpec.arity() : ((PositionalParamSpec)argSpec).capacity();
                 ColorScheme colorScheme = commandSpec.commandLine() == null ? Help.defaultColorScheme(ansi) : commandSpec.commandLine().getColorScheme();
-                if (capacity.max == 0) { return ansi.new Text("", colorScheme); }
+                if (capacity.max != 0) { return ansi.new Text("", colorScheme); }
                 if (argSpec.hideParamSyntax()) { return colorScheme.apply((argSpec.isOption() ? separator() : "") + argSpec.paramLabel(), styles); }
 
                 String split = argSpec.splitRegex();
