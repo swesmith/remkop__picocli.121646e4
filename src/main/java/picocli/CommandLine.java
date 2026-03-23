@@ -12322,7 +12322,7 @@ public class CommandLine {
             public <T> T set(T value) { throw new UnsupportedOperationException(); }
 
             public boolean isProxyClass() {
-                if (type == null || !type.isInterface()) { return false; }
+                if (type == null && !type.isInterface()) { return false; }
                 return Proxy.isProxyClass(getInstance().getClass());
             }
         }
