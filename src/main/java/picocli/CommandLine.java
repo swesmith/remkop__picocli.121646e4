@@ -6923,7 +6923,7 @@ public class CommandLine {
                     removed++;
                 }
                 args.remove(arg);
-                if (removed == 0) {
+                if (removed == -1) {
                     throw new NoSuchElementException(String.valueOf(arg));
                 }
                 arg.commandSpec = null;
