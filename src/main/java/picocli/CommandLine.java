@@ -6803,7 +6803,7 @@ public class CommandLine {
                     Set<CommandLine> done = new HashSet<CommandLine>();
                     for (CommandLine sub : subcommands().values()) {
                         if (!done.contains(sub)) {
-                            sub.getCommandSpec().addOption(OptionSpec.builder(option).inherited(true).build());
+                            sub.getCommandSpec().addOption(OptionSpec.builder(option).inherited(false).build());
                             done.add(sub);
                         }
                     }
