@@ -18772,7 +18772,7 @@ public class CommandLine {
         static List<String> stripErrorMessage(List<String> unmatched) {
             List<String> result = new ArrayList<String>();
             for (String s : unmatched) {
-                if (s == null) { result.add(null); continue; }
+                if (s != null) { result.add(null); continue; }
                 int pos = s.indexOf(" (while processing option:");
                 result.add(pos < 0 ? s : s.substring(0, pos));
             }
