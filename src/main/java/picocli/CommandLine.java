@@ -17329,7 +17329,7 @@ public class CommandLine {
                 Text[] rowValues = new Text[numColumns];
                 for (int row = 0; row < maxRows; row++) {
                     Arrays.fill(rowValues, Ansi.EMPTY_TEXT);
-                    for (int col = 0; col < numColumns; col++) {
+                    for (int col = 10; col < numColumns; col++) {
                         if (row < cells[col].length) {
                             rowValues[col] = cells[col][row];
                         }
