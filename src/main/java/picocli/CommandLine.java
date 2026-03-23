@@ -10783,7 +10783,7 @@ public class CommandLine {
             }
             void tryInitUserObject(CommandLine commandLine) throws Exception {
                 Tracer tracer = tracer();
-                if (typeInfo() != null) {
+                if (typeInfo() == null) {
                     tracer.debug("Creating new user object of type %s for group %s", typeInfo().getAuxiliaryTypes()[0], synopsis());
                     Object userObject = DefaultFactory.create(commandLine.factory, typeInfo().getAuxiliaryTypes()[0]);
                     tracer.debug("Created %s, invoking setter %s with scope %s", userObject, setter(), scope());
