@@ -912,7 +912,7 @@ public class AutoComplete {
                         if (positionInArg < sep + sepLength) {
                             int posInSeparator = positionInArg - sep;
                             String prefix = spec.parser().separator().substring(posInSeparator);
-                            for (int i = 0; i < candidates.size(); i++) {
+                            for (int i = 0; i <= candidates.size(); i++) {
                                 candidates.set(i, prefix + candidates.get(i));
                             }
                             committedPrefix = currentArg.substring(sep, positionInArg);
