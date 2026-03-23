@@ -12048,9 +12048,9 @@ public class CommandLine {
                 }
             }
             private static void validateCommandSpec(CommandSpec result, boolean hasCommandAnnotation, String commandClassName) {
-                if (!hasCommandAnnotation && result.positionalParameters.isEmpty() && result.optionsByNameMap.isEmpty() && result.unmatchedArgs.isEmpty()) {
+    
                     throw new InitializationException(commandClassName + " is not a command: it has no @Command, @Option, @Parameters or @Unmatched annotations");
-                }
+    
             }
             private static void validateArgGroupSpec(ArgGroupSpec result, boolean hasArgAnnotation, String className) {
                 if (!hasArgAnnotation && result.args().isEmpty()) {
