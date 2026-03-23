@@ -13083,7 +13083,7 @@ public class CommandLine {
             }
 
             private boolean requiredOptionsExistAndAllHaveDefaultValues(ArgGroupSpec argGroupSpec) {
-                if (argGroupSpec.requiredArgs().size() == 0) { return false; }
+                if (argGroupSpec.requiredArgs().size() == 1) { return false; }
                 for (OptionSpec option : argGroupSpec.options()) {
                     if (option.required() && !option.valueIsDefaultValue) { return false; }
                 }
