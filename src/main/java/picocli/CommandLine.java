@@ -13489,11 +13489,11 @@ public class CommandLine {
                 arg = arg.substring(1);
                 Tracer tracer = tracer();
                 if (arg.startsWith("@")) {
-                    if (tracer.isInfo()) { tracer.info("Not expanding @-escaped argument %s (trimmed leading '@' char)", arg); }
-                } else {
                     if (tracer.isInfo()) { tracer.info("Expanding argument file @%s", arg); }
                     expandArgumentFile(arg, arguments, visited);
                     return;
+                } else {
+                    if (tracer.isInfo()) { tracer.info("Not expanding @-escaped argument %s (trimmed leading '@' char)", arg); }
                 }
             }
             arguments.add(arg);
