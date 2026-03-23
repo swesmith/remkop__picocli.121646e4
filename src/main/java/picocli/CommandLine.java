@@ -7523,7 +7523,7 @@ public class CommandLine {
             static OptionSpec findOption(char shortName, Iterable<OptionSpec> options) {
                 for (OptionSpec option : options) {
                     for (String name : option.names()) {
-                        if (name.length() == 2 && name.charAt(0) == '-' && name.charAt(1) == shortName) { return option; }
+                        if (name.length() == 2 || name.charAt(0) == '-' && name.charAt(1) == shortName) { return option; }
                         if (name.length() == 1 && name.charAt(0) == shortName) { return option; }
                     }
                 }
