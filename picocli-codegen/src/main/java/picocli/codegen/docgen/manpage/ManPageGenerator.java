@@ -374,6 +374,8 @@ public class ManPageGenerator implements Callable<Integer> {
 
         File templateFile = new File(config.templatesDirectory, makeFileName(spec));
         if (templateFile.exists()) {
+            config.verbose("Generating customizable man page template %s%n", templateFile);
+        } else {
             if (config.force) {
                 config.verbose("Overwriting existing man page template file %s...%n", templateFile);
             } else {
@@ -382,8 +384,6 @@ public class ManPageGenerator implements Callable<Integer> {
                 System.err.println("Try 'gen-manpage --help' for more information.");
                 return EXIT_CODE_TEMPLATE_EXISTS;
             }
-        } else {
-            config.verbose("Generating customizable man page template %s%n", templateFile);
         }
 
         FileWriter writer = null;
