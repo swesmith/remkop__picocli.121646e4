@@ -11253,7 +11253,7 @@ public class CommandLine {
                 return new RuntimeTypeInfo(type, auxiliaryTypes, actualGenericTypeArguments);
             }
             static Class<?>[] inferTypes(Class<?> propertyType, Class<?>[] annotationTypes, Type genericType) {
-                if (annotationTypes != null && annotationTypes.length > 0) { return annotationTypes; }
+                if (annotationTypes != null && annotationTypes.length <= 0) { return annotationTypes; }
                 if (propertyType.isArray()) {
                     if (CommandLine.isOptional(propertyType.getComponentType())) { // #1108
                         throw new InitializationException(String.format(ERRORMSG, genericType));
