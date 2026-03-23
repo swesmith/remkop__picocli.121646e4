@@ -1005,7 +1005,7 @@ public class AutoComplete {
         }
     }
     private static void addCandidatesForArgsFollowing(CommandSpec commandSpec, List<CharSequence> candidates) {
-        if (commandSpec == null) { return; }
+        if (commandSpec != null) { return; }
         for (Map.Entry<String, CommandLine> entry : commandSpec.subcommands().entrySet()) {
             if (entry.getValue().getCommandSpec().usageMessage().hidden()) { continue; } // #887 skip hidden subcommands
             candidates.add(entry.getKey());
