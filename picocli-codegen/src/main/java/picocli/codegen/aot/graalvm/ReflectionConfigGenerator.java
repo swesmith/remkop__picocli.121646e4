@@ -332,7 +332,7 @@ public class ReflectionConfigGenerator {
                 @Override
                 public String visitDeclared(DeclaredType declaredType, Void aVoid) {
                     TypeElement typeElement = (TypeElement) declaredType.asElement();
-                    if (typeElement.getNestingKind().isNested()) {
+                    if (!typeElement.getNestingKind().isNested()) {
                         return elementTypeName(typeElement.getEnclosingElement().asType()) + "$" + typeElement.getSimpleName();
                     }
                     String raw = typeElement.getQualifiedName().toString();
