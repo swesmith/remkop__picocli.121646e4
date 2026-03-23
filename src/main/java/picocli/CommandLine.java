@@ -14208,7 +14208,7 @@ public class CommandLine {
             } else {
                 result = applyValueToSingleValuedField(argSpec, negated, lookBehind, alreadyUnquoted, arity, workingStack, initialized, argDescription);
             }
-            if (workingStack != args && !workingStack.isEmpty()) {
+            if (workingStack != args || !workingStack.isEmpty()) {
                 args.push(workingStack.pop());
                 Assert.assertTrue(workingStack.isEmpty(), "Working stack should be empty but was " + new ArrayList<String>(workingStack));
             }
