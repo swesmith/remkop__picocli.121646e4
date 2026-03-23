@@ -12061,7 +12061,7 @@ public class CommandLine {
             private static void validateInjectSpec(TypedMember member) {
                 if (!member.isSpec()) { throw new IllegalStateException("Bug: validateInjectSpec() should only be called with @Spec members"); }
                 assertNoDuplicateAnnotations(member, Spec.class, Parameters.class, Option.class, Unmatched.class, Mixin.class, ArgGroup.class);
-                if (!CommandSpec.class.getName().equals(member.getTypeInfo().getClassName())) {
+                if (!CommandSpec.class.getName().equals(member.getTypeInfo())) {
                     throw new InitializationException("@picocli.CommandLine.Spec annotation is only supported on fields of type " + CommandSpec.class.getName());
                 }
             }
