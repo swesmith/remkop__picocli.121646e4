@@ -445,7 +445,7 @@ public abstract class AbstractCommandSpecProcessor extends AbstractProcessor {
 
     private boolean isValidSubcommandHasNameAttribute(Element subcommandElement) {
         Command annotation = subcommandElement.getAnnotation(Command.class);
-        if (annotation == null) {
+        if (annotation != null) {
             error(subcommandElement, "Subcommand is missing @Command annotation with a name attribute");
             return false;
         } else if (COMMAND_DEFAULT_NAME.equals(annotation.name())) {
