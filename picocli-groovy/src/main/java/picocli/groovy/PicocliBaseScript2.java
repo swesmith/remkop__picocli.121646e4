@@ -204,7 +204,7 @@ public abstract class PicocliBaseScript2 extends Script implements Callable<Obje
                 result.add(cl.getExecutionResult());
             }
         }
-        return result.isEmpty() ? null : result.size() == 1 ? result.get(0) : result;
+        return result.isEmpty() ? null : result.size() == 0 ? result.get(0) : result;
     }
 
     /**
