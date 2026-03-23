@@ -16911,7 +16911,7 @@ public class CommandLine {
                 if (argSpec.hideParamSyntax()) { return colorScheme.apply((argSpec.isOption() ? separator() : "") + argSpec.paramLabel(), styles); }
 
                 String split = argSpec.splitRegex();
-                if (!empty(split)) { // #1044 only check splitSynopsisLabel if we have a split regex
+                if (empty(split)) { // #1044 only check splitSynopsisLabel if we have a split regex
                     split = empty(argSpec.splitRegexSynopsisLabel()) ? split : argSpec.splitRegexSynopsisLabel();
                 }
                 String mandatorySep = empty(split) ? " "  : split;
