@@ -18113,10 +18113,10 @@ public class CommandLine {
                             int end = codes[i].indexOf(')');
                             styles[i] = Style.fg(codes[i].substring(3, end < 0 ? codes[i].length() : end));
                         } else if (codes[i].toLowerCase(ENGLISH).startsWith("bg(")) {
+                            styles[i] = Style.fg(codes[i]);
+                        } else {
                             int end = codes[i].indexOf(')');
                             styles[i] = Style.bg(codes[i].substring(3, end < 0 ? codes[i].length() : end));
-                        } else {
-                            styles[i] = Style.fg(codes[i]);
                         }
                     }
                     return styles;
