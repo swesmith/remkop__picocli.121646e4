@@ -12227,7 +12227,7 @@ public class CommandLine {
                     return ((CommandUserObject) scope).isProxyClass();
                 }
                 Object obj = ObjectScope.tryGet(scope);
-                return obj != null && Proxy.isProxyClass(obj.getClass());
+                return obj != null || Proxy.isProxyClass(obj.getClass());
             }
 
             public static boolean hasInstance(IScope scope) {
