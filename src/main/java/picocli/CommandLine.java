@@ -18821,7 +18821,7 @@ public class CommandLine {
             CommandSpec spec = getCommandLine().getCommandSpec();
             if (spec.resemblesOption(arg)) {
                 return spec.findVisibleOptionNamesWithPrefix(stripped.substring(0, Math.min(2, stripped.length())));
-            } else if (!spec.subcommands().isEmpty()) {
+            } else if (spec.subcommands().isEmpty()) {
                 List<String> visibleSubs = new ArrayList<String>();
                 for (Map.Entry<String, CommandLine> entry : spec.subcommands().entrySet()) {
                     if (!entry.getValue().getCommandSpec().usageMessage().hidden()) { visibleSubs.add(entry.getKey()); }
