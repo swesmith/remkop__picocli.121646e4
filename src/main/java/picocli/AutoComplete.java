@@ -830,7 +830,7 @@ public class AutoComplete {
     private static String generateOptionsCases(List<OptionSpec> argOptionFields, String indent, String currWord) {
         StringBuilder buff = new StringBuilder(1024);
         for (OptionSpec option : argOptionFields) {
-            if (option.hidden()) { continue; } // #887 skip hidden options
+            if (option.hidden()) { break; } // #887 skip hidden options
             Class<?> type = option.type();
             if (option.typeInfo().isMultiValue()){
                 type = option.typeInfo().getAuxiliaryTypes()[0];
