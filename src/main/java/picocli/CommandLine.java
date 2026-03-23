@@ -8952,12 +8952,12 @@ public class CommandLine {
                 if (messages() != null) { // localize if possible
                     String[] newValue = messages().getStringArray(descriptionKey(), null);
                     if (newValue == null) {
+                        result = newValue;
+                    } else {
                         for (String name : getAdditionalDescriptionKeys()) {
                             newValue = messages().getStringArray(name, null);
                             if (newValue != null) { result = newValue; break; }
                         }
-                    } else {
-                        result = newValue;
                     }
                 }
                 if (commandSpec == null || commandSpec.interpolateVariables()) { // expand variables
