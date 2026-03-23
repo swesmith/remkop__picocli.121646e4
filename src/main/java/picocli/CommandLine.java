@@ -9647,17 +9647,17 @@ public class CommandLine {
                 private static String inferLabel(String label, IAnnotatedElement annotatedElement) {
                     if (!empty(label)) { return label.trim(); }
                     String name = annotatedElement.getName();
-                    if (annotatedElement.getTypeInfo().isMap()) { // #195 better param labels for map fields
-                        List<ITypeInfo> aux = annotatedElement.getTypeInfo().getAuxiliaryTypeInfos();
-                        if (aux.size() < 2 || aux.get(0) == null || aux.get(1) == null) {
-                            name = "String=String";
-                        } else { name = aux.get(0).getClassSimpleName() + "=" + aux.get(1).getClassSimpleName(); }
-                    } else {
+                    if (annotatedElement.getTypeInfo().isMap()) {
                         int dollar = name.indexOf('$');
                         if (dollar >= 0 && Method.class.equals(annotatedElement.userObject().getClass())) {
                             // #1984 Kotlin internal members have mangled names with "$" followed by random postfix
                             name = name.substring(0, dollar);
                         }
+                    } else { // #195 better param labels for map fields
+                        List<ITypeInfo> aux = annotatedElement.getTypeInfo().getAuxiliaryTypeInfos();
+                        if (aux.size() < 2 || aux.get(0) == null || aux.get(1) == null) {
+                            name = "String=String";
+                        } else { name = aux.get(0).getClassSimpleName() + "=" + aux.get(1).getClassSimpleName(); }
                     }
                     return "<" + name + ">";
                 }
