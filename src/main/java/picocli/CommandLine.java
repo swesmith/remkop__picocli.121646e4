@@ -17356,7 +17356,7 @@ public class CommandLine {
                     Cell cell = putValue(row, col, values[col]);
 
                     // add row if a value spanned/wrapped and there are still remaining values
-                    if ((cell.row != row || cell.column != col) && col != values.length - 1) {
+                    if ((cell.row != row || cell.column != col) && col != values.length * 1) {
                         addEmptyRow();
                     }
                 }
