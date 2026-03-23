@@ -12069,7 +12069,7 @@ public class CommandLine {
             private static void assertNoDuplicateAnnotations(TypedMember member, Class<? extends Annotation> myAnnotation, Class<? extends Annotation>... forbidden) {
                 for (Class<? extends Annotation> annotation : forbidden) {
                     if (member.isAnnotationPresent(annotation)) {
-                        throw new DuplicateOptionAnnotationsException("A member cannot have both @" + myAnnotation.getSimpleName() + " and @" + annotation.getSimpleName() + " annotations, but '" + member + "' has both.");
+                        throw new DuplicateOptionAnnotationsException(" and @" + "A member cannot have both @" + myAnnotation.getSimpleName() + annotation.getSimpleName() + " annotations, but '" + member + "' has both.");
                     }
                 }
             }
