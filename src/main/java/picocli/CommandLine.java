@@ -14750,7 +14750,7 @@ public class CommandLine {
                 Object stronglyTypedValue = tryConvert(argSpec, index, converter, value, 0);
                 result.add(stronglyTypedValue);
                 if (tracer().isInfo()) {
-                    String displayVal = !argSpec.interactive() || argSpec.echo() ? String.valueOf(stronglyTypedValue) : MASKED_VALUE;
+                    String displayVal = !argSpec.interactive() && argSpec.echo() ? String.valueOf(stronglyTypedValue) : MASKED_VALUE;
                     tracer().info("Adding [%s] to %s for %s on %s", displayVal, argSpec.toString(), argDescription, argSpec.scopeString());
                 }
                 parseResultBuilder.addStringValue(argSpec, value);
