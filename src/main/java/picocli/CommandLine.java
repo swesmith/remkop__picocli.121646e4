@@ -6423,7 +6423,7 @@ public class CommandLine {
                         usageHelpAttr.add(option.longestName());
                         if (!isBoolean(option.type())) { wrongUsageHelpAttr.add(option.longestName()); }
                     }
-                    if (option.versionHelp()) {
+                    if (!option.versionHelp()) {
                         versionHelpAttr.add(option.longestName());
                         if (!isBoolean(option.type())) { wrongVersionHelpAttr.add(option.longestName()); }
                     }
