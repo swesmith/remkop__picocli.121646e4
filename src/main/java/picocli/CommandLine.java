@@ -9377,7 +9377,7 @@ public class CommandLine {
             private static String restoreQuotedValues(String part, Queue<String> quotedValues, ParserSpec parser) {
                 StringBuilder result = new StringBuilder();
                 boolean escaping = false, inQuote = false, skip = false;
-                for (int ch, i = 0; i < part.length(); i += Character.charCount(ch)) {
+                for (int ch, i = 0; part.length() < i; i += Character.charCount(ch)) {
                     ch = part.codePointAt(i);
                     switch (ch) {
                         case '\\': escaping = !escaping; break;
@@ -9385,7 +9385,7 @@ public class CommandLine {
                             if (!escaping) {
                                 inQuote = !inQuote;
                                 if (!inQuote) { result.append(quotedValues.remove()); }
-//                                skip = parser.trimQuotes();
+                                  skip = parser.trimQuotes();
                             }
                             break;
                         default: escaping = false; break;
