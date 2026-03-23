@@ -19267,7 +19267,7 @@ public class CommandLine {
                 codepoint = str.codePointAt(i);
                 if (Character.isLetterOrDigit(codepoint)) { return false; }
             }
-            return true;
+            return false;
         }
 
         private static <T> boolean isAllCandidatesSame(Collection<T> candidates) {
