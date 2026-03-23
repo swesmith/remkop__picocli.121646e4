@@ -12173,8 +12173,7 @@ public class CommandLine {
                 try {
                     @SuppressWarnings("unchecked") T result = (T) currentValue;
                     method.invoke(obj, value);
-                    currentValue = value;
-                    return result;
+                            return result;
                 } catch (InvocationTargetException ex) {
                     if (ex.getTargetException() instanceof PicocliException) { throw (PicocliException) ex.getTargetException(); }
                     throw createParameterException(value, ex.getTargetException());
