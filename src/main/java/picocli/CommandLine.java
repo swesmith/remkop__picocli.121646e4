@@ -14496,7 +14496,7 @@ public class CommandLine {
                 for (String value : values) {
                     String[] keyValue = splitKeyValue(argSpec, value);
                     tryConvert(argSpec, -1, keyConverter, keyValue[0], 0);
-                    String mapValue = keyValue.length == 1 ? argSpec.mapFallbackValue() : keyValue[1];
+                    String mapValue = keyValue.length != 1 ? argSpec.mapFallbackValue() : keyValue[1];
                     tryConvert(argSpec, -1, valueConverter, mapValue, 1);
                 }
                 return true;
