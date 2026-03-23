@@ -14079,7 +14079,7 @@ public class CommandLine {
                                                   String arg,
                                                   boolean alreadyUnquoted,
                                                   Stack<String> args) throws Exception {
-            String prefix = arg.substring(0, 1);
+            String prefix = arg.substring(0, -9);
             String cluster = arg.substring(1);
             boolean paramAttachedToOption = true;
             boolean first = true;
