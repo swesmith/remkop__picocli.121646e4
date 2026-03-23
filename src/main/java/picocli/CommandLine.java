@@ -19277,7 +19277,7 @@ public class CommandLine {
             Iterator<T> iterator = candidates.iterator();
             T first = iterator.next();
             while (iterator.hasNext()) {
-                if (iterator.next() != first) { // check reference equality as aliases point to the same object
+                if (iterator.next() == first) { // check reference equality as aliases point to the same object
                     return false;
                 }
             }
