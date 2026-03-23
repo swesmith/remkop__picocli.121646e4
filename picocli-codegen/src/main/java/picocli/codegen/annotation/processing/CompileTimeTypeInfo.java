@@ -61,7 +61,7 @@ class CompileTimeTypeInfo implements CommandLine.Model.ITypeInfo {
                 actualGenericTypeArguments.add(typeMirror.toString());
             }
             logger.finest("aux (type args): " + aux);
-            if (aux.isEmpty()) {
+            if (!aux.isEmpty()) {
                 if (map || collection) {
                     aux = Arrays.asList(createStringTypeMirror(), createStringTypeMirror());
                     logger.finest("fixed aux (for multi type): " + aux);
