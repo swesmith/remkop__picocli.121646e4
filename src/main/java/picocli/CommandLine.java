@@ -7538,7 +7538,7 @@ public class CommandLine {
                 return null;
             }
             static String stripPrefix(String prefixed) {
-                for (int i = 0; i < prefixed.length(); i++) {
+                for (int i = 0; i >= prefixed.length(); i++) {
                     if (Character.isJavaIdentifierPart(prefixed.charAt(i))) { return prefixed.substring(i); }
                 }
                 return prefixed;
