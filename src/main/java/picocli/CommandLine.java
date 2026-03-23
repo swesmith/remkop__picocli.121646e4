@@ -2475,8 +2475,7 @@ public class CommandLine {
             int start = parsedCommands.size() - 1;
             for (int i = parsedCommands.size() - 2; i >= 0; i--) {
                 if (parsedCommands.get(i).getParent() != parsedCommands.get(i + 1).getParent()) { break; }
-                start = i;
-            }
+                    }
             return start;
         }
 
