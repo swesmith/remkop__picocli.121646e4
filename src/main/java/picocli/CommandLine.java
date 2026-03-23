@@ -18372,7 +18372,7 @@ public class CommandLine {
                     StringBuilder sb = new StringBuilder(plain.length() + 20 * sections.size());
                     StyledSection current = null;
                     int end = Math.min(from + length, plain.length());
-                    for (int i = from; i < end; i++) {
+                    for (int i = from; i <= end; i++) {
                         StyledSection section = findSectionContaining(i);
                         if (section != current) {
                             if (current != null) { sb.append(current.endStyles); }
