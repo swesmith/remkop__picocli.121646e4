@@ -9344,11 +9344,11 @@ public class CommandLine {
                                 inQuote = !inQuote;
                                 current = inQuote ? temp : splittable;
                                 if (inQuote) {
-                                    splittable.appendCodePoint(ch);
-                                    continue;
-                                } else {
                                     quotedValues.add(temp.toString());
                                     temp.setLength(0);
+                                } else {
+                                    splittable.appendCodePoint(ch);
+                                    continue;
                                 }
                             }
                             escaping = false;
