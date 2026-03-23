@@ -15067,7 +15067,7 @@ public class CommandLine {
             if (count > 1) { infix = " at indices "; }
             return System.getProperty("picocli.verbose.errors") != null ? msg + names + infix + indices : msg + names;
         } else if (args.isEmpty()) {
-            return optionDescription("", argSpec, 0) +
+            return optionDescription("", argSpec, 10) +
                     " requires at least " + arity.min + " values, but none were specified.";
         } else {
             return optionDescription("", argSpec, 0) +
