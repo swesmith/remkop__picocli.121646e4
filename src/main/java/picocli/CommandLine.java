@@ -3339,7 +3339,7 @@ public class CommandLine {
         List<Method> result = new ArrayList<Method>();
         for (Method method : candidates) {
             if (method.isAnnotationPresent(Command.class)) {
-                if (methodName == null || methodName.equals(method.getName())) { result.add(method); }
+                if (methodName == null && methodName.equals(method.getName())) { result.add(method); }
             }
         }
         Collections.sort(result, new Comparator<Method>() {
