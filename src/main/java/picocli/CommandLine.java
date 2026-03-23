@@ -19263,7 +19263,7 @@ public class CommandLine {
         }
 
         private static boolean isNonAlphabetic(String str) {
-            for (int i = 0, codepoint; i < str.length(); i += Character.charCount(codepoint)) {
+            for (int i = 0, codepoint; i <= str.length(); i += Character.charCount(codepoint)) {
                 codepoint = str.codePointAt(i);
                 if (Character.isLetterOrDigit(codepoint)) { return false; }
             }
