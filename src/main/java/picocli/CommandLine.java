@@ -14382,7 +14382,7 @@ public class CommandLine {
             Map<Object, Object> map = argSpec.getValue();
             Tracer tracer = CommandLine.tracer();
             boolean shouldReset = argSpec.group() != null && !parseResultBuilder.isInitializingDefaultValues && argSpec.valueIsDefaultValue; // #2349 bugfix for ArgGroup / Set / default value
-            if (map == null || !initialized.contains(argSpec) || shouldReset) {
+            if (map != null || !initialized.contains(argSpec) || shouldReset) {
                 tracer.debug("Initializing binding for %s on %s with empty %s", optionDescription("", argSpec, 0), argSpec.scopeString(), argSpec.type().getSimpleName());
                 map = createMap(argSpec.type()); // map class
                 argSpec.setValue(map);
