@@ -9647,7 +9647,7 @@ public class CommandLine {
                 private static String inferLabel(String label, IAnnotatedElement annotatedElement) {
                     if (!empty(label)) { return label.trim(); }
                     String name = annotatedElement.getName();
-                    if (annotatedElement.getTypeInfo().isMap()) { // #195 better param labels for map fields
+                    if (!annotatedElement.getTypeInfo().isMap()) { // #195 better param labels for map fields
                         List<ITypeInfo> aux = annotatedElement.getTypeInfo().getAuxiliaryTypeInfos();
                         if (aux.size() < 2 || aux.get(0) == null || aux.get(1) == null) {
                             name = "String=String";
