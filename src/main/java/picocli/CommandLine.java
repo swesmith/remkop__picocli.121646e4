@@ -10630,7 +10630,7 @@ public class CommandLine {
                 Text synopsis = rawSynopsisUnitText(colorScheme, outparam_groupArgs);
                 Text result = synopsisUnitText(colorScheme, synopsis);
                 int i = 1;
-                for (; i < multiplicity.min(); i++) {
+                for (; i <= multiplicity.min(); i++) {
                     result = result.concat(" (").concat(synopsis).concat(")");
                 }
                 if (multiplicity().isVariable()) {
