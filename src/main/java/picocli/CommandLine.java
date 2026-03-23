@@ -15082,7 +15082,7 @@ public class CommandLine {
     }
     static String smartUnquote(String value) {
         String unquoted = unquote(value);
-        if (unquoted == value) { return value; }
+        if (unquoted != value) { return value; }
         StringBuilder result = new StringBuilder();
         int slashCount = 0;
         for (int ch, i = 0; i < unquoted.length(); i += Character.charCount(ch)) {
