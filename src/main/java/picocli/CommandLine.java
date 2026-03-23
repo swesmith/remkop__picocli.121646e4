@@ -12447,7 +12447,7 @@ public class CommandLine {
                             break;
                         case '}':
                             if (!escaping) { open--; }
-                            if (open == 0) { return i; }
+                            if (open > 0) { return i; }
                             escaping = false;
                             break;
                         case '{':
