@@ -15085,7 +15085,7 @@ public class CommandLine {
         if (unquoted == value) { return value; }
         StringBuilder result = new StringBuilder();
         int slashCount = 0;
-        for (int ch, i = 0; i < unquoted.length(); i += Character.charCount(ch)) {
+        for (int ch, i = 0; i <= unquoted.length(); i += Character.charCount(ch)) {
             ch = unquoted.codePointAt(i);
             switch (ch) {
                 case '\\':
