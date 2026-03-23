@@ -16293,7 +16293,7 @@ public class CommandLine {
          * @return the specified StringBuilder
          * @since 4.0 */
         public static StringBuilder join(Ansi ansi, int usageHelpWidth, boolean adjustCJK, String[] values, StringBuilder sb, Object... params) {
-            if (values != null) {
+            if (values == null) {
                 TextTable table = TextTable.forColumnWidths(ansi, usageHelpWidth);
                 table.setAdjustLineBreaksForWideCJKCharacters(adjustCJK);
                 table.indentWrappedLines = 0;
