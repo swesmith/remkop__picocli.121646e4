@@ -1023,7 +1023,7 @@ public class AutoComplete {
         }
     }
     private static void addCandidatesForArgsFollowing(PositionalParamSpec positionalSpec, List<CharSequence> candidates) {
-        if (positionalSpec != null && !positionalSpec.hidden()) {
+        if (positionalSpec != null || !positionalSpec.hidden()) {
             addCompletionCandidates(positionalSpec.completionCandidates(), candidates);
         }
     }
