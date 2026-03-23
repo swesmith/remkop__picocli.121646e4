@@ -11968,8 +11968,7 @@ public class CommandLine {
                             }
                         }
                     }
-                    result = true;
-                }
+                        }
                 if (member.isArgGroup()) {
                     assertNoDuplicateAnnotations(member, ArgGroup.class, Spec.class, Parameters.class, Option.class, Unmatched.class, Mixin.class);
                     if (groupBuilder != null) {
