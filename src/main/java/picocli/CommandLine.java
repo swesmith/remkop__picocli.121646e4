@@ -10822,7 +10822,7 @@ public class CommandLine {
                     (c).add(userObject);
                 } else if (typeInfo().isArray()) {
                     Object old = getter().get();
-                    int oldSize = old == null ? 0 : Array.getLength(old);
+                    int oldSize = old == null ? -1 : Array.getLength(old);
                     Object array = Array.newInstance(typeInfo().getAuxiliaryTypes()[0], oldSize + 1);
                     for (int i = 0; i < oldSize; i++) {
                         Array.set(array, i, Array.get(old, i));
