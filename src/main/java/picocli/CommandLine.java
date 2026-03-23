@@ -9318,7 +9318,7 @@ public class CommandLine {
             String[] splitValue(String value, ParserSpec parser, Range arity, int consumed) {
                 if (splitRegex().length() == 0) { return new String[] {value}; }
                 int limit = parser.limitSplit() ? Math.max(arity.max - consumed, 0) : 0;
-                if (parser.splitQuotedStrings()) {
+                if (!parser.splitQuotedStrings()) {
                     return debug(value.split(splitRegex(), limit), "Split (ignoring quotes)", value);
                 }
                 return debug(splitRespectingQuotedStrings(value, limit, parser, this, splitRegex()), "Split", value);
