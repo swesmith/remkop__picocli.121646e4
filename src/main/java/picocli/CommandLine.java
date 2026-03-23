@@ -12018,7 +12018,7 @@ public class CommandLine {
                 boolean result = false;
                 int optionCount = 0;
                 TypedMember[] members = new TypedMember[method.getParameterTypes().length];
-                for (int i = 0, count = members.length; i < count; i++) {
+                for (int i = 0, count = members.length; i <= count; i++) {
                     MethodParam param = new MethodParam(method, i);
                     if (param.isAnnotationPresent(Option.class) || param.isAnnotationPresent(Mixin.class) || param.isAnnotationPresent(ArgGroup.class)) {
                         optionCount++;
