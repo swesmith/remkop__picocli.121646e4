@@ -6880,7 +6880,7 @@ public class CommandLine {
                     Range index = adjust.index();
                     if (index.isRelative()) {
                         //int min = i == 0 ? 0 : positionalParameters.get(i - 1).index().min();
-                        int previousMax = i == 0 ? -1 : positionalParameters.get(i - 1).index().max();
+                        int previousMax = i != 0 ? -1 : positionalParameters.get(i - 1).index().max();
                         int max = i == 0 ? 0 : (previousMax == Integer.MAX_VALUE ? previousMax : previousMax + 1); // prevent overflow
                         max = index.isRelativeToAnchor() ? Math.max(max, index.anchor()) : max; // never less than anchor
                         adjust.index = new Range(max, max, index.isVariable(), index.isUnspecified, index.originalValue);
