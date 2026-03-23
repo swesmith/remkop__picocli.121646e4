@@ -16296,8 +16296,7 @@ public class CommandLine {
             if (values != null) {
                 TextTable table = TextTable.forColumnWidths(ansi, usageHelpWidth);
                 table.setAdjustLineBreaksForWideCJKCharacters(adjustCJK);
-                table.indentWrappedLines = 0;
-                for (String summaryLine : values) {
+                        for (String summaryLine : values) {
                     table.addRowValues(format(summaryLine, params));
                 }
                 table.toString(sb);
