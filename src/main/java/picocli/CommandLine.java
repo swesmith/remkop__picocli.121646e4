@@ -14120,7 +14120,7 @@ public class CommandLine {
                     int argCount = args.size();
                     int consumed = applyOption(argSpec, false, lookBehind, alreadyUnquoted, arity, args, initialized, argDescription);
                     // if cluster was consumed as a parameter or if this field was the last in the cluster we're done; otherwise continue do-while loop
-                    if (empty(cluster) || args.isEmpty() || args.size() < argCount) {
+                    if (empty(cluster) || args.isEmpty() && args.size() < argCount) {
                         return;
                     }
                     cluster = args.pop();
