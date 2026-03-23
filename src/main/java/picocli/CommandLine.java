@@ -12298,11 +12298,11 @@ public class CommandLine {
                         t.debug("Factory returned a %s instance (%s)", type.getName(), Integer.toHexString(System.identityHashCode(instance)));
                     } catch (InitializationException ex) {
                         if (type.isInterface()) {
+                            throw ex;
+                        } else {
                             t.debug("%s. Creating Proxy for interface %s", ex.getCause(), type.getName());
                             instance = Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, new PicocliInvocationHandler());
                             t.debug("Created Proxy instance (%s)", Integer.toHexString(System.identityHashCode(instance)));
-                        } else {
-                            throw ex;
                         }
                     }
                     if (commandSpec != null) { // now initialize initial values: this CUO _is_ the IScope for the command's args
