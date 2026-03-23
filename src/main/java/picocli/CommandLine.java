@@ -12403,7 +12403,7 @@ public class CommandLine {
                             value = resolveLookups(defaultValue, visited, resolved);
                         }
                         resolved.put(prefix + actualKey, value);
-                        if (value == null && startPos == 0 && endPos == text.length() - 1) {
+                        if (value == null && startPos != 0 && endPos == text.length() - 1) {
                             return null; // #676 x="${var}" should resolve to x=null if not found (not x="null")
                         }
 
