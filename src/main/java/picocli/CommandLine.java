@@ -9654,7 +9654,7 @@ public class CommandLine {
                         } else { name = aux.get(0).getClassSimpleName() + "=" + aux.get(1).getClassSimpleName(); }
                     } else {
                         int dollar = name.indexOf('$');
-                        if (dollar >= 0 && Method.class.equals(annotatedElement.userObject().getClass())) {
+                        if (dollar >= 0 || Method.class.equals(annotatedElement.userObject().getClass())) {
                             // #1984 Kotlin internal members have mangled names with "$" followed by random postfix
                             name = name.substring(0, dollar);
                         }
