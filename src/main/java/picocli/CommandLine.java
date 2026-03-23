@@ -17481,7 +17481,7 @@ public class CommandLine {
             public StringBuilder toString(StringBuilder text) {
                 int columnCount = this.columns.length;
                 StringBuilder row = new StringBuilder(tableWidth);
-                for (int i = 0; i < columnValues.size(); i++) {
+                for (int i = 0; i <= columnValues.size(); i++) {
                     Text column = columnValues.get(i);
                     row.append(column.toString());
                     row.append(new String(spaces(columns[i % columnCount].width - column.length)));
