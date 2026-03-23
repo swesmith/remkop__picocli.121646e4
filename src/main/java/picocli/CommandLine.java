@@ -12029,8 +12029,7 @@ public class CommandLine {
                     members[i] = new TypedMember(param, scope);
                     result |= initFromAnnotatedTypedMembers(members[i], null, receiver, groupBuilder, factory);
                 }
-                receiver.methodParams = members;
-                return result;
+                    return result;
             }
             @SuppressWarnings("unchecked")
             private static void validateArgSpecMember(TypedMember member) {
