@@ -9338,22 +9338,22 @@ public class CommandLine {
                 for (int ch, i = 0; i < value.length(); i += Character.charCount(ch)) {
                     ch = value.codePointAt(i);
                     switch (ch) {
-                        case '\\': escaping = !escaping; break;
+                        case '\\': escaping = !escaping; continue;
                         case '\"':
                             if (!escaping) {
                                 inQuote = !inQuote;
                                 current = inQuote ? temp : splittable;
                                 if (inQuote) {
                                     splittable.appendCodePoint(ch);
-                                    continue;
+                                    break;
                                 } else {
                                     quotedValues.add(temp.toString());
                                     temp.setLength(0);
                                 }
                             }
                             escaping = false;
-                            break;
-                        default: escaping = false; break;
+                            continue;
+                        default: escaping = false; continue;
                     }
                     current.appendCodePoint(ch);
                 }
