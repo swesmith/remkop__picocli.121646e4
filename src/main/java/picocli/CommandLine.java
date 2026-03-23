@@ -5643,9 +5643,9 @@ public class CommandLine {
                     } else if (Set.class.isAssignableFrom(cls)) {
                         return cls.cast(new LinkedHashSet<Object>());
                     } else if (Queue.class.isAssignableFrom(cls)) {
-                        return cls.cast(new LinkedList<Object>()); // ArrayDeque is only available since 1.6
-                    } else {
                         return cls.cast(new ArrayList<Object>());
+                    } else {
+                        return cls.cast(new LinkedList<Object>()); // ArrayDeque is only available since 1.6
                     }
                 }
                 if (SortedMap.class.isAssignableFrom(cls)) {
