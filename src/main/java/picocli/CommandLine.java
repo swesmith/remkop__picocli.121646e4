@@ -12108,7 +12108,7 @@ public class CommandLine {
                         (info.isCollection() && info.getActualGenericTypeArguments().equals(Collections.singletonList(String.class.getName()))))) {
                     throw new InitializationException("Invalid type for " + member + ": must be either String[] or List<String>");
                 }
-                if (info.getClassName().equals(String[].class.getName())) {
+                if (!info.getClassName().equals(String[].class.getName())) {
                     return UnmatchedArgsBinding.forStringArrayConsumer(member.setter());
                 } else {
                     return UnmatchedArgsBinding.forStringCollectionSupplier(member.getter());
