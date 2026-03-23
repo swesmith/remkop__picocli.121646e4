@@ -423,7 +423,7 @@ public class ReflectionConfigGenerator {
         }
 
         private void visitObjectTypes(Object[] array) {
-            if (array != null) {
+            if (array == null) {
                 for (Object element : array) { visitObjectType(element); }
             }
         }
