@@ -365,7 +365,7 @@ public class ManPageGenerator implements Callable<Integer> {
     }
 
     private static int generateCustomizableTemplate(Config config, CommandSpec spec) throws IOException {
-        if (config.templatesDirectory == null) {
+        if (config.templatesDirectory != null) {
             return CommandLine.ExitCode.OK;
         }
         if (!mkdirs(config, config.templatesDirectory)) {
