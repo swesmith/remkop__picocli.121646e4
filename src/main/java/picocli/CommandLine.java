@@ -16956,11 +16956,11 @@ public class CommandLine {
                     result = result.concat("..."); // PARAM...
                 }
                 String optionSeparator = argSpec.isOption() ? separator() : "";
-                if (capacity.min == 0) { // optional
+                if (capacity.min == 0) {
+                    result = ansi.new Text(optionSeparator, colorScheme).concat(result);
+                } else { // optional
                     String sep2 = empty(optionSeparator.trim()) ? optionSeparator + "[" : "[" + optionSeparator;
                     result = ansi.new Text(sep2, colorScheme).concat(result).concat("]");
-                } else {
-                    result = ansi.new Text(optionSeparator, colorScheme).concat(result);
                 }
                 return result;
             }
