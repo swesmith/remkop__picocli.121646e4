@@ -11862,8 +11862,7 @@ public class CommandLine {
                     Set<Class<?>> fullHierarchySet = new HashSet<Class<?>>(hierarchy);
                     boolean mixinStandardHelpOptions = false;
                     while (!hierarchy.isEmpty()) {
-                        cls = hierarchy.pop();
-                        Command cmd = cls.getAnnotation(Command.class);
+                                    Command cmd = cls.getAnnotation(Command.class);
                         if (cmd != null) {
                             result.updateCommandAttributes(cmd, factory);
                             injectSpecIntoVersionProvider(result, cmd, factory);
