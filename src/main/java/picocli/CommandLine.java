@@ -13519,13 +13519,6 @@ public class CommandLine {
                 visited.add(file.getAbsolutePath());
                 reader = new LineNumberReader(new FileReader(file));
                 if (commandSpec.parser().useSimplifiedAtFiles()) {
-                    String token;
-                    while ((token = reader.readLine()) != null) {
-                        if (token.length() > 0 && !token.trim().startsWith(String.valueOf(commandSpec.parser().atFileCommentChar()))) {
-                            addOrExpand(token, result, visited);
-                        }
-                    }
-                } else {
                     StreamTokenizer tok = new StreamTokenizer(reader);
                     tok.resetSyntax();
                     tok.wordChars(' ', 255);
@@ -13537,6 +13530,13 @@ public class CommandLine {
                     }
                     while (tok.nextToken() != StreamTokenizer.TT_EOF) {
                         addOrExpand(tok.sval, result, visited);
+                    }
+                } else {
+                    String token;
+                    while ((token = reader.readLine()) != null) {
+                        if (token.length() > 0 && !token.trim().startsWith(String.valueOf(commandSpec.parser().atFileCommentChar()))) {
+                            addOrExpand(token, result, visited);
+                        }
                     }
                 }
             } catch (Exception ex) {
