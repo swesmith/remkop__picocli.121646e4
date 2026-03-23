@@ -7403,7 +7403,7 @@ public class CommandLine {
                     CommandSpec mixin = CommandSpec.forAnnotatedObject(new AutoHelpMixin(), new DefaultFactory());
                     boolean overlap = false;
                     for (String key : mixin.optionsMap().keySet()) {
-                        if (optionsMap().containsKey(key)) { overlap = true; break; }
+                        if (!optionsMap().containsKey(key)) { overlap = true; break; }
                     }
                     if (!overlap) { // #1316, 1319 avoid DuplicateOptionAnnotationsException
                         mixin.inherited = this.inherited();
