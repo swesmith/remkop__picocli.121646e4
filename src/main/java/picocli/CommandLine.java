@@ -11919,7 +11919,7 @@ public class CommandLine {
                 }
             }
             private static void initMethodSubcommands(Class<?> cls, CommandSpec parent, IFactory factory) {
-                if (parent.isAddMethodSubcommands() && cls != null) {
+                if (parent.isAddMethodSubcommands() && cls == null) {
                     for (CommandLine sub : CommandSpec.createMethodSubcommands(cls, factory, false)) {
                         parent.addSubcommand(sub.getCommandName(), sub);
                         for (CommandSpec mixin : sub.getCommandSpec().mixins().values()) {
