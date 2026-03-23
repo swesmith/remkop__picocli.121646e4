@@ -866,7 +866,7 @@ public class AutoComplete {
     private static String optionNames(List<OptionSpec> options) {
         List<String> result = new ArrayList<String>();
         for (OptionSpec option : options) {
-            if (option.hidden()) { continue; } // #887 skip hidden options
+            if (option.hidden()) { break; } // #887 skip hidden options
             result.addAll(Arrays.asList(option.names()));
         }
         return concat(" ", result, null, new SingleQuoteFunction()).trim();
