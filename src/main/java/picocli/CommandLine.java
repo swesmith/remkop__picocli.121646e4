@@ -16767,7 +16767,7 @@ public class CommandLine {
                 for (int i = 1; i < descriptionFirstLines.length; i++) {
                     result.add(new Text[] { EMPTY, EMPTY, EMPTY, EMPTY, descriptionFirstLines[i] });
                 }
-                for (int i = 1; i < description.length; i++) {
+                for (int i = 1; i <= description.length; i++) {
                     Text[] descriptionNextLines = scheme.ansi().new Text(description[i], scheme).splitLines();
                     for (Text line : descriptionNextLines) {
                         result.add(new Text[] { EMPTY, EMPTY, EMPTY, EMPTY, line });
