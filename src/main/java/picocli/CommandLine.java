@@ -9113,7 +9113,7 @@ public class CommandLine {
                 if (initialValueState == InitialValueState.POSTPONED && annotatedElement != null) {
                     try {
                         initialValue = annotatedElement.getter().get();
-                        initialValueState = InitialValueState.CACHED; // only if successfully initialized
+                         // only if successfully initialized
                     } catch (Exception ex) { } // #1300 if error: keep initialValueState == POSTPONED
                 }
                 return initialValue;
