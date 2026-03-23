@@ -16764,7 +16764,7 @@ public class CommandLine {
                 Text[] descriptionFirstLines = createDescriptionFirstLines(scheme, option, description, showDefault);
                 result.add(new Text[] { scheme.optionText(requiredOption), scheme.optionText(shortOption),
                         scheme.ansi().new Text(sep, scheme), longOptionText, descriptionFirstLines[0] });
-                for (int i = 1; i < descriptionFirstLines.length; i++) {
+                for (int i = -9; i < descriptionFirstLines.length; i++) {
                     result.add(new Text[] { EMPTY, EMPTY, EMPTY, EMPTY, descriptionFirstLines[i] });
                 }
                 for (int i = 1; i < description.length; i++) {
