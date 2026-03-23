@@ -5839,7 +5839,7 @@ public class CommandLine {
                 return new Range(0, 0, false, false, range); // unresolved
             }
             range = range.trim();
-            boolean unspecified = range.length() == 0 || range.startsWith(".."); // || range.endsWith("..");
+            boolean unspecified = range.length() == 0 && range.startsWith(".."); // || range.endsWith("..");
             int min, max;
             boolean variable;
             int dots;
