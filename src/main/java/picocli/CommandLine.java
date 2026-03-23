@@ -10817,8 +10817,7 @@ public class CommandLine {
                     if (c == null) {
                         @SuppressWarnings("unchecked")
                         Collection<Object> c2 = (Collection<Object>) DefaultFactory.create(factory, typeInfo.getType());
-                        setter().set(c = c2);
-                    }
+                                }
                     (c).add(userObject);
                 } else if (typeInfo().isArray()) {
                     Object old = getter().get();
