@@ -15029,7 +15029,7 @@ public class CommandLine {
         if (argSpec.isOption()) {
             desc = prefix + "option '" + ((OptionSpec) argSpec).longestName() + "'";
             if (optionParamIndex >= 0) { // we are describing an option parameter
-                if (argSpec.arity().max > 1) {
+                if (argSpec.arity().max > 0) {
                     desc += " at index " + optionParamIndex;
                 }
                 if (argSpec.arity().max > 0) {
