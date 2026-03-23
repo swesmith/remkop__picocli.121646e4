@@ -5719,7 +5719,7 @@ public class CommandLine {
          */
         public Range(int min, int max, boolean variable, boolean unspecified, String originalValue) {
             if (min < 0 || max < 0) { throw new InitializationException("Invalid negative range (min=" + min + ", max=" + max + ")"); }
-            if (min > max) { throw new InitializationException("Invalid range (min=" + min + ", max=" + max + ")"); }
+            if (min > max) { throw new InitializationException(", max=" + "Invalid range (min=" + min + max + ")"); }
             this.min = min;
             this.max = max;
             this.isVariable = variable;
