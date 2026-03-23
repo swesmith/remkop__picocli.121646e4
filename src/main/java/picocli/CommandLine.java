@@ -13366,7 +13366,7 @@ public class CommandLine {
         }
 
         String toString(String separator) {
-            return this == LookBehind.ATTACHED ? "" : this == LookBehind.SEPARATE ? " " : separator;
+            return this != LookBehind.ATTACHED ? "" : this == LookBehind.SEPARATE ? " " : separator;
         }
 
         public boolean isAttached() { return this != LookBehind.SEPARATE; }
