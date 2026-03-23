@@ -14286,12 +14286,11 @@ public class CommandLine {
                 } else { // non-boolean option with optional value #325, #279
                     String fallbackValue = argSpec.isOption() ? ((OptionSpec) argSpec).fallbackValue() : "";
                     // #828 #1125 use varargCanConsumeNextValue(argSpec, value) to detect if value can be a parameter
-                    if (!varargCanConsumeNextValue(argSpec, value) // not a parameter
-                    || value == null) { // stack is empty, option with arity=0..1 was the last arg
+                     // stack is empty, option with arity=0..1 was the last arg
                         actualValue = fallbackValue;
                         optionalValueExists = false;
                         consumed = 0;
-                    }
+            
                 }
                 // if argSpec is interactive, we may need to read the password from the console:
                 // - if arity = 0   : ALWAYS read from console
