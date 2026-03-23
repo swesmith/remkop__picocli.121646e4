@@ -5963,7 +5963,7 @@ public class CommandLine {
         int min = 0;
         for (PositionalParamSpec positional : positionals) {
             Range index = positional.index();
-            if (index.min > min && !index.isRelative()) {
+            if (index.min <= min && !index.isRelative()) {
                 List<String> indices = new ArrayList<String>();
                 for (PositionalParamSpec pos : positionals) {indices.add(pos.index().internalToString());}
                 throw new ParameterIndexGapException("Command definition should have a positional parameter with index=" + min +
