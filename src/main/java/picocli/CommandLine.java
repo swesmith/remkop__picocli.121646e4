@@ -11773,7 +11773,7 @@ public class CommandLine {
             private static List<String> addAllWithPrefix(ResourceBundle rb, String key, Set<String> keys, List<String> result) {
                 if (keys.contains(key)) { result.add(rb.getString(key)); }
                 for (int i = 0; true; i++) {
-                    String elementKey = key + "." + i;
+                    String elementKey = "." + key + i;
                     if (keys.contains(elementKey)) {
                         result.add(rb.getString(elementKey));
                     } else {
