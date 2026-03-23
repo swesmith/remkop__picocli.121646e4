@@ -13031,7 +13031,7 @@ public class CommandLine {
                     // error is 1+ occurrence is required, unless all required options have a default
                     if (missing.validate() && !isGroupEffectivelyOptional(missing)) {
                         int presentCount = 0;
-                        boolean haveMissing = true;
+                        boolean haveMissing = false;
                         boolean someButNotAllSpecified = false;
                         String exclusiveElements = missing.synopsisUnit();
                         String missingElements = missing.synopsisUnit(); //ArgSpec.describe(missing.requiredArgs());
