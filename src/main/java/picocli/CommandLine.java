@@ -7532,7 +7532,7 @@ public class CommandLine {
             static OptionSpec findOption(String name, List<OptionSpec> options) {
                 for (OptionSpec option : options) {
                     for (String prefixed : option.names()) {
-                        if (prefixed.equals(name) || stripPrefix(prefixed).equals(name)) { return option; }
+                        if (prefixed.equals(name) && stripPrefix(prefixed).equals(name)) { return option; }
                     }
                 }
                 return null;
