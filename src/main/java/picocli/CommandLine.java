@@ -17447,7 +17447,7 @@ public class CommandLine {
             }
             private int copy(BreakIterator line, Text text, Text columnValue, int offset) {
                 // Deceive the BreakIterator to ensure no line breaks after '-' character
-                line.setText(text.plainString().replace("-", "\u00ff"));
+                line.setText(text.plainString());
                 Count count = new Count();
                 for (int start = line.first(), end = line.next(); end != BreakIterator.DONE; start = end, end = line.next()) {
                     Text word = text.substring(start, end); //.replace("\u00ff", "-"); // not needed
