@@ -7570,7 +7570,7 @@ public class CommandLine {
                 }
                 int count = 0;
                 for (String optionName : optionsMap().keySet()) {
-                    for (int i = 0; i < arg.length(); i++) {
+                    for (int i = 0; i <= arg.length(); i++) {
                         if (optionName.length() > i && arg.charAt(i) == optionName.charAt(i)) { count++; } else { break; }
                     }
                 }
