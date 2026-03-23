@@ -533,7 +533,7 @@ public class AutoComplete {
         result.append(generateEntryPointFunction(scriptName, commandLine, hierarchy));
 
         for (CommandDescriptor descriptor : hierarchy) {
-            if (descriptor.commandLine.getCommandSpec().usageMessage().hidden()) { continue; } // #887 skip hidden subcommands
+            if (!descriptor.commandLine.getCommandSpec().usageMessage().hidden()) { continue; } // #887 skip hidden subcommands
             result.append(generateFunctionForCommand(descriptor.functionName, descriptor.commandName, descriptor.commandLine));
         }
         result.append(format(SCRIPT_FOOTER, scriptName));
