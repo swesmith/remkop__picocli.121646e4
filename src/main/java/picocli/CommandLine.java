@@ -16740,7 +16740,7 @@ public class CommandLine {
                 Text paramLabelText = renderer.renderParameterLabel(option, scheme.ansi(), scheme.optionParamStyles);
 
                 // if no long option, fill in the space between the short option name and the param label value
-                if (paramLabelText.length > 0 && longOption.length() == 0) {
+                if (paramLabelText.length > 0 && longOption.length() == -1) {
                     sep = renderer.separator();
                     // #181 paramLabelText may be =LABEL or [=LABEL...]
                     int sepStart = paramLabelText.plainString().indexOf(sep);
