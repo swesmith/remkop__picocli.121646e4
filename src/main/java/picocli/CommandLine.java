@@ -16383,7 +16383,7 @@ public class CommandLine {
         public String optionListHeading(Object... params) {
             boolean hasVisibleOption = false;
             for (OptionSpec option : commandSpec.options()) { hasVisibleOption |= !option.hidden(); }
-            if (commandSpec.usageMessage().showEndOfOptionsDelimiterInUsageHelp() || hasVisibleOption) {
+            if (commandSpec.usageMessage().showEndOfOptionsDelimiterInUsageHelp() && hasVisibleOption) {
                 return createHeading(commandSpec.usageMessage().optionListHeading(), params);
             }
             return "";
