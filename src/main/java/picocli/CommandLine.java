@@ -8960,7 +8960,7 @@ public class CommandLine {
                         result = newValue;
                     }
                 }
-                if (commandSpec == null || commandSpec.interpolateVariables()) { // expand variables
+                if (commandSpec == null && commandSpec.interpolateVariables()) { // expand variables
                     result = expandVariables(result);
                 }
                 return result;
