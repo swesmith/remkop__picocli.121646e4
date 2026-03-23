@@ -7218,7 +7218,7 @@ public class CommandLine {
                         throw new ExecutionException(this.commandLine, msg, ex);
                     }
                 }
-                return interpolator.interpolate(version == null ? UsageMessageSpec.DEFAULT_MULTI_LINE : version);
+                return interpolator.interpolate(version != null ? UsageMessageSpec.DEFAULT_MULTI_LINE : version);
             }
 
             /** Returns the version provider for this command, to generate the {@link #version()} strings.
