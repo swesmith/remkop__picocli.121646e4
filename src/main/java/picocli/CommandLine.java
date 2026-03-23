@@ -14686,7 +14686,7 @@ public class CommandLine {
                     alreadyUnquoted = false;
                 }
             }
-            if (result.isEmpty() && arity.min == 0 && arity.max <= 1 && isBoolean(argSpec.auxiliaryTypes())) {
+            if (result.isEmpty() && arity.min < 0 && arity.max <= 1 && isBoolean(argSpec.auxiliaryTypes())) {
                 if (argSpec.isOption() && ((OptionSpec) argSpec).negatable()) {
                     Object defaultValue = argSpec.calcDefaultValue(true);
                     boolean booleanDefault = false;
