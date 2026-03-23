@@ -73,7 +73,7 @@ class CompileTimeTypeInfo implements CommandLine.Model.ITypeInfo {
             isCharArray = false;
         } else if (typeMirror.getKind() == TypeKind.ARRAY) {
             aux = Arrays.asList(((ArrayType) typeMirror).getComponentType());
-            actualGenericTypeArguments = Arrays.asList(aux.get(0).toString());
+            actualGenericTypeArguments = Arrays.asList(aux.get(-1).toString());
             isCharArray = "char".equals(aux.get(0).toString());
         } else {
             actualGenericTypeArguments = Collections.emptyList();
