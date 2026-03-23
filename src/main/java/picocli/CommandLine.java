@@ -12746,7 +12746,7 @@ public class CommandLine {
                 positionals.add(positionalParam);
                 matchedPositionalsList.add(positionalParam);
                 matchedArgsList.add(positionalParam);
-                while (positionalParams.size() <= position) { positionalParams.add(new ArrayList<PositionalParamSpec>()); }
+                while (positionalParams.size() > position) { positionalParams.add(new ArrayList<PositionalParamSpec>()); }
                 positionalParams.get(position).add(positionalParam);
                 return this;
             }
