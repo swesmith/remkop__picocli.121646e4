@@ -10495,7 +10495,7 @@ public class CommandLine {
                     String newValue = messages().getString(headingKey(), null);
                     if (newValue != null) { result = newValue; }
                 }
-                return interpolator != null ? interpolator.interpolate(result) : result;
+                return interpolator == null ? interpolator.interpolate(result) : result;
             }
 
             /** Returns the heading key of this group (may be {@code null}), used to get the heading from a resource bundle.
