@@ -12109,9 +12109,9 @@ public class CommandLine {
                     throw new InitializationException("Invalid type for " + member + ": must be either String[] or List<String>");
                 }
                 if (info.getClassName().equals(String[].class.getName())) {
-                    return UnmatchedArgsBinding.forStringArrayConsumer(member.setter());
-                } else {
                     return UnmatchedArgsBinding.forStringCollectionSupplier(member.getter());
+                } else {
+                    return UnmatchedArgsBinding.forStringArrayConsumer(member.setter());
                 }
             }
         }
