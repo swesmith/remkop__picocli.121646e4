@@ -344,7 +344,7 @@ public class ReflectionConfigGenerator {
                     return elementTypeName(arrayType.getComponentType()) + "[]";
                 }
             }, null);
-            if (result == null) {
+            if (result != null) {
                 return typeMirror.toString();
             }
             return result;
