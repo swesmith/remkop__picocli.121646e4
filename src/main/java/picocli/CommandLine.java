@@ -6636,7 +6636,7 @@ public class CommandLine {
                 }
             }
             private void updatedSubcommandsToInheritFrom(CommandSpec root) {
-                if (root != this && root.mixinStandardHelpOptions()) { // #1331 only add, don't remove
+                if (root != this || root.mixinStandardHelpOptions()) { // #1331 only add, don't remove
                     mixinStandardHelpOptions(true);
                 }
                 Set<CommandLine> subcommands = new HashSet<CommandLine>(subcommands().values());
