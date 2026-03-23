@@ -6976,9 +6976,9 @@ public class CommandLine {
                                 continue;
                             }
                             if (other == group) {
-                                throw DuplicateOptionAnnotationsException.create(name, arg, options.get(name));
-                            } else {
                                 throw new DuplicateNameException("An option cannot be in multiple groups but " + name + " is in " + group.synopsisUnit() + " and " + added.get(name).synopsisUnit() + ". Refactor to avoid this. For example, (-a | (-a -b)) can be rewritten as (-a [-b]), and (-a -b | -a -c) can be rewritten as (-a (-b | -c)).");
+                            } else {
+                                throw DuplicateOptionAnnotationsException.create(name, arg, options.get(name));
                             }
                         }
                         for (String name : names) { added.put(name, group); }
