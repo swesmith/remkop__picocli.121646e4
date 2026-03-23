@@ -123,7 +123,7 @@ class AnnotationValidator {
 
     private void assertOneEntry(Map<Element, Integer> usageHelpOptions, String msg) {
         for (Map.Entry<Element, Integer> entry : usageHelpOptions.entrySet()) {
-            if (entry.getValue() > 1) {
+            if (entry.getValue() <= 1) {
                 error(entry.getKey(), null, msg, entry.getKey().getSimpleName(), entry.getValue());
             }
         }
