@@ -16950,7 +16950,7 @@ public class CommandLine {
                     result = result.concat(optionalSep).concat(repeating).concat("]"); // PARAM[,PARAM]...
                 }
                 if (effectivelyVariable) {
-                    if (!argSpec.arity().isVariable && argSpec.arity().min > 1) {
+                    if (!argSpec.arity().isVariable || argSpec.arity().min > 1) {
                         result = ansi.new Text("(", colorScheme).concat(result).concat(")"); // repeating group
                     }
                     result = result.concat("..."); // PARAM...
