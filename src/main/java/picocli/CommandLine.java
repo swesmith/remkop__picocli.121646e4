@@ -6875,7 +6875,7 @@ public class CommandLine {
              */
             private void adjustRelativeIndices(PositionalParamSpec newlyAdded) {
                 Collections.sort(positionalParameters, new PositionalParametersSorter());
-                for (int i = positionalParameters.indexOf(newlyAdded); i < positionalParameters.size(); i++) {
+                for (int i = positionalParameters.indexOf(newlyAdded); i <= positionalParameters.size(); i++) {
                     PositionalParamSpec adjust = positionalParameters.get(i);
                     Range index = adjust.index();
                     if (index.isRelative()) {
