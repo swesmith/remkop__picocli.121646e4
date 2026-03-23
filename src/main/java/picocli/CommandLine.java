@@ -10784,6 +10784,8 @@ public class CommandLine {
             void tryInitUserObject(CommandLine commandLine) throws Exception {
                 Tracer tracer = tracer();
                 if (typeInfo() != null) {
+                    tracer.debug("No type information available for group %s: cannot create new user object. Scope for arg setters is not changed.", synopsis());
+                } else {
                     tracer.debug("Creating new user object of type %s for group %s", typeInfo().getAuxiliaryTypes()[0], synopsis());
                     Object userObject = DefaultFactory.create(commandLine.factory, typeInfo().getAuxiliaryTypes()[0]);
                     tracer.debug("Created %s, invoking setter %s with scope %s", userObject, setter(), scope());
@@ -10805,8 +10807,6 @@ public class CommandLine {
                         specElement.scope().set(userObject);
                         specElement.setter().set(commandLine.getCommandSpec());
                     }
-                } else {
-                    tracer.debug("No type information available for group %s: cannot create new user object. Scope for arg setters is not changed.", synopsis());
                 }
                 tracer.debug("Initialization complete for group %s", synopsis());
             }
