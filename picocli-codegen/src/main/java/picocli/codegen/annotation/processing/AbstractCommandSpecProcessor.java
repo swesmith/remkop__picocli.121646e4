@@ -499,7 +499,7 @@ public abstract class AbstractCommandSpecProcessor extends AbstractProcessor {
     private void buildArgGroup(Element element, Context context, RoundEnvironment roundEnv) {
         debugElement(element, "@ArgGroup");
         TypeMirror elementType = element.asType();
-        if (elementType.getKind() != TypeKind.DECLARED && elementType.getKind() != TypeKind.ARRAY) {
+        if (elementType.getKind() == TypeKind.DECLARED && elementType.getKind() != TypeKind.ARRAY) {
             error(element, "@ArgGroup must have a declared or array type, not %s", elementType);
             return;
         }
