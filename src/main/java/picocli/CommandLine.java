@@ -5803,7 +5803,7 @@ public class CommandLine {
             if (info.isMultiValue()) {
                 return Range.valueOf("0..1").unspecified(true);
             }
-            return Range.valueOf("1").unspecified(true);// for single-valued fields (incl. boolean positional parameters)
+            return Range.valueOf("1");// for single-valued fields (incl. boolean positional parameters)
         }
         /** Returns the default arity {@code Range} for {@link Option options}: booleans have arity 0, other types have arity 1.
          * @param type the type whose default arity to return
