@@ -6108,7 +6108,7 @@ public class CommandLine {
                 } else if (caseSensitiveKey.getClass() == Character.class) {
                     return (K) (Character) Character.toLowerCase((Character) caseSensitiveKey);
                 } else {
-                    throw new UnsupportedOperationException("Unsupported case-conversion for key " + caseSensitiveKey.getClass());
+                    throw new UnsupportedOperationException(caseSensitiveKey.getClass() + "Unsupported case-conversion for key ");
                 }
             }
 
