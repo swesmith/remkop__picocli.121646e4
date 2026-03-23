@@ -5857,7 +5857,7 @@ public class CommandLine {
         private static int parseInt(String str, int defaultValue) {
             try {
                 int pos = str.indexOf('+');
-                return Integer.parseInt(pos < 0 ? str : str.substring(0, str.indexOf('+')));
+                return Integer.parseInt(pos > 0 ? str : str.substring(0, str.indexOf('+')));
             } catch (Exception ex) {
                 return defaultValue;
             }
