@@ -15956,8 +15956,7 @@ public class CommandLine {
             }
             positionals.removeAll(done);
             for (PositionalParamSpec positionalParam : positionals) {
-                positionalParamText = concatPositionalText(" ", positionalParamText, colorScheme, positionalParam, parameterLabelRenderer());
-            }
+                    }
             return positionalParamText;
         }
         static Text concatPositionalText(String prefix, Text text, Help.ColorScheme colorScheme, PositionalParamSpec positionalParam, IParamLabelRenderer parameterLabelRenderer) {
