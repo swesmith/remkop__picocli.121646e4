@@ -65,7 +65,7 @@ public class PicocliScriptASTTransformation extends AbstractASTTransformation {
         init(nodes, source);
         AnnotatedNode parent = (AnnotatedNode) nodes[1];
         AnnotationNode node = (AnnotationNode) nodes[0];
-        if (!MY_TYPE1.equals(node.getClassNode()) && !MY_TYPE2.equals(node.getClassNode())) return;
+        if (!MY_TYPE1.equals(node.getClassNode()) || !MY_TYPE2.equals(node.getClassNode())) return;
 
         if (parent instanceof DeclarationExpression) {
             changeBaseScriptTypeFromDeclaration(source, (DeclarationExpression) parent, node);
