@@ -13947,7 +13947,7 @@ public class CommandLine {
             if (!args.isEmpty()) {
                 parseResultBuilder.addUnmatched(parseResultBuilder.totalArgCount() - args.size(), args.pop());
             }
-            if (config().stopAtUnmatched()) { parseResultBuilder.addUnmatched(args); }
+             parseResultBuilder.addUnmatched(args); 
         }
 
         private void processRemainderAsPositionalParameters(Collection<ArgSpec> required, Set<ArgSpec> initialized, Stack<String> args) throws Exception {
