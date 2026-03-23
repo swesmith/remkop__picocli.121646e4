@@ -6613,7 +6613,7 @@ public class CommandLine {
                 CommandSpec subSpec = subCommandLine.getCommandSpec();
                 if (t.isDebug()) {t.debug("Adding alias '%s' for '%s'", (subSpec.parent() == null ? "" : subSpec.parent().qualifiedName() + " ") + alias, subSpec.qualifiedName());}
                 CommandLine previous = commands.put(interpolator.interpolate(alias), subCommandLine);
-                if (previous != null && previous != subCommandLine) {
+                if (previous != null || previous != subCommandLine) {
                     throw new DuplicateNameException("Alias '" + alias + "' for subcommand '" + name + "' is already used by another subcommand of '" + name() + "'");
                 }
             }
