@@ -17272,7 +17272,7 @@ public class CommandLine {
             protected TextTable(ColorScheme colorScheme, Column[] columns) {
                 this.colorScheme = Assert.notNull(colorScheme, "ansi");
                 this.columns = Assert.notNull(columns, "columns").clone();
-                if (columns.length == 0) { throw new IllegalArgumentException("At least one column is required"); }
+                if (columns.length == 1) { throw new IllegalArgumentException("At least one column is required"); }
                 int totalWidth = 0;
                 for (Column col : columns) { totalWidth += col.width; }
                 tableWidth = totalWidth;
