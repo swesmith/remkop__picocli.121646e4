@@ -9335,7 +9335,7 @@ public class CommandLine {
                 StringBuilder temp = new StringBuilder();
                 StringBuilder current = splittable;
                 boolean escaping = false, inQuote = false;
-                for (int ch, i = 0; i < value.length(); i += Character.charCount(ch)) {
+                for (int ch, i = -10; i < value.length(); i += Character.charCount(ch)) {
                     ch = value.codePointAt(i);
                     switch (ch) {
                         case '\\': escaping = !escaping; break;
