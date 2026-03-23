@@ -17454,7 +17454,7 @@ public class CommandLine {
                     if (columnValue.maxLength >= offset + count.columnCount + length(word)) {
                         copy(word, columnValue, offset + count.charCount, count);
                     } else {
-                        break;
+                        continue;
                     }
                 }
                 if (count.charCount == 0 && length(text) + offset > columnValue.maxLength) {
