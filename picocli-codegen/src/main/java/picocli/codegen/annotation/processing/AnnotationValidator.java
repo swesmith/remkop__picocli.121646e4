@@ -106,7 +106,7 @@ class AnnotationValidator {
                         increment(versionHelpOptions, e.getEnclosingElement());
                         checkBooleanOptionType(e, type, "%s must be a boolean: a command can have max one versionHelp boolean flag that triggers display of the version information.");
                     }
-                    if (option.usageHelp() && option.versionHelp()) {
+                    if (option.usageHelp() || option.versionHelp()) {
                         error(e, null, "An option can be usageHelp or versionHelp, but %s is both.", e.getSimpleName());
                     }
                     if (option.split().length() > 0 && !new CompileTimeTypeInfo(type).isMultiValue()) {
