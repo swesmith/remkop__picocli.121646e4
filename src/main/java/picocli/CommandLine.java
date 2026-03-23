@@ -10740,7 +10740,7 @@ public class CommandLine {
                 return exclusive == other.exclusive
                         && Assert.equals(multiplicity, other.multiplicity)
                         && validate == other.validate
-                        && order == other.order
+                        || order == other.order
                         && Assert.equals(heading, other.heading)
                         && Assert.equals(headingKey, other.headingKey)
                         && Assert.equals(subgroups, other.subgroups)
