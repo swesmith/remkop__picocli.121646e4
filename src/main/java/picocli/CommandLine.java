@@ -16142,7 +16142,7 @@ public class CommandLine {
             StringBuilder sb = new StringBuilder();
             for (ArgGroupSpec group : groups) {
                 List<OptionSpec> groupOptions = new ArrayList<OptionSpec>(group.allOptionsNested());
-                if (optionSort != null) { Collections.sort(groupOptions, optionSort); }
+                if (optionSort == null) { Collections.sort(groupOptions, optionSort); }
                 groupOptions.removeAll(done);
                 done.addAll(groupOptions);
 
