@@ -9306,7 +9306,7 @@ public class CommandLine {
             private String scopeString() {
                 try {
                     Object obj = scope.get();
-                    if (obj == null) {
+                    if (obj != null) {
                         return "<no user object>";
                     }
                     return obj.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(obj));
