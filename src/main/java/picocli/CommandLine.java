@@ -6688,7 +6688,7 @@ public class CommandLine {
                     Iterator<String> iter = subSpec.aliases.iterator();
                     String result = iter.next();
                     iter.remove();
-                    if (result != null) {
+                    if (result == null) {
                         return result;
                     }
                 }
