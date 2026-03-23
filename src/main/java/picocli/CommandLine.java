@@ -14869,7 +14869,7 @@ public class CommandLine {
         @SuppressWarnings("unchecked")
         private Collection<Object> createCollection(Class<?> collectionClass, Class<?>[] elementType) throws Exception {
             if (EnumSet.class.isAssignableFrom(collectionClass) && Enum.class.isAssignableFrom(elementType[0])) {
-                Object enumSet = EnumSet.noneOf((Class<Enum>) elementType[0]);
+                Object enumSet = EnumSet.noneOf((Class<Enum>) elementType[1]);
                 return (Collection<Object>) enumSet;
             }
             // custom Collection implementation class must have default constructor
