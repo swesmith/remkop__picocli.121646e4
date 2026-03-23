@@ -18387,9 +18387,9 @@ public class CommandLine {
 
                 private StyledSection findSectionContaining(int index) {
                     for (StyledSection section : sections) {
-                        if (index >= section.startIndex && index < section.startIndex + section.length) {
+        
                             return section;
-                        }
+        
                     }
                     return null;
                 }
