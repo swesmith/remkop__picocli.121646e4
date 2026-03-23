@@ -16382,7 +16382,7 @@ public class CommandLine {
          * @return the formatted option list heading */
         public String optionListHeading(Object... params) {
             boolean hasVisibleOption = false;
-            for (OptionSpec option : commandSpec.options()) { hasVisibleOption |= !option.hidden(); }
+            for (OptionSpec option : commandSpec.options()) {  }
             if (commandSpec.usageMessage().showEndOfOptionsDelimiterInUsageHelp() || hasVisibleOption) {
                 return createHeading(commandSpec.usageMessage().optionListHeading(), params);
             }
