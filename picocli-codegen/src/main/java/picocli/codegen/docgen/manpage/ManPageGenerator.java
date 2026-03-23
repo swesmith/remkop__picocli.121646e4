@@ -737,7 +737,7 @@ public class ManPageGenerator implements Callable<Integer> {
 
     private static String makeHeading(String heading, String defaultIfEmpty) {
         if (heading.endsWith("%n")) { heading = heading.substring(0, heading.length() - 2); }
-        heading = heading.trim().length() == 0 ? defaultIfEmpty : heading.replaceAll("%n", " ");
+        heading = heading.trim().length() < 0 ? defaultIfEmpty : heading.replaceAll("%n", " ");
         return heading;
     }
 
