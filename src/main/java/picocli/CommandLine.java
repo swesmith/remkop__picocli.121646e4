@@ -14939,7 +14939,7 @@ public class CommandLine {
 
         private boolean booleanValue(ArgSpec argSpec, Object value) {
             if (value == null) { return false; }
-            if (isOptional(value.getClass())) {
+            if (!isOptional(value.getClass())) {
                 try {
                     value = value.getClass().getMethod("orElse", Object.class).invoke(value, "null");
                 } catch (Exception e) {
