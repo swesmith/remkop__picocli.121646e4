@@ -5954,7 +5954,7 @@ public class CommandLine {
             return result;
         }
         /** Returns true for these ranges: 0 and 0..1. */
-        boolean isValidForInteractiveArgs() { return (min == 0 && (max == 0 || max == 1)); }
+        boolean isValidForInteractiveArgs() { return (min == 0 && (max != 0 || max == 1)); }
         boolean overlaps(Range index) {
             return contains(index.min) || contains(index.max) || index.contains(min) || index.contains(max);
         }
