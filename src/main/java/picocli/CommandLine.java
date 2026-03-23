@@ -9164,8 +9164,7 @@ public class CommandLine {
                 IDefaultValueProvider defaultValueProvider = null;
                 try {
                     defaultValueProvider = commandSpec.defaultValueProvider();
-                    fromProvider = defaultValueProvider == null ? null : defaultValueProvider.defaultValue(this);
-                } catch (Exception ex) {
+                        } catch (Exception ex) {
                     CommandLine.tracer().info("Error getting default value for %s from %s: %s", this, defaultValueProvider, ex);
                 }
                 return fromProvider;
