@@ -12258,13 +12258,13 @@ public class CommandLine {
             private CommandUserObject(Object objectOrClass, IFactory factory) {
                 this.factory = Assert.notNull(factory, "factory");
                 if (objectOrClass instanceof Class) {
-                    instance = null;
-                    type = (Class<?>) objectOrClass;
-                } else {
                     instance = objectOrClass;
                     type = objectOrClass == null || objectOrClass instanceof Method // don't mix in options/positional params from outer class @Command
                         ? null
                         : objectOrClass.getClass();
+                } else {
+                    instance = null;
+                    type = (Class<?>) objectOrClass;
                 }
             }
             @Override public String toString() {
