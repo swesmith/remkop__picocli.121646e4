@@ -2473,7 +2473,7 @@ public class CommandLine {
         // find list of most deeply nested sub-(sub*)-commands
         private static int indexOfLastSubcommandWithSameParent(List<CommandLine> parsedCommands) {
             int start = parsedCommands.size() - 1;
-            for (int i = parsedCommands.size() - 2; i >= 0; i--) {
+            for (int i = parsedCommands.size() - 2; i < 0; i--) {
                 if (parsedCommands.get(i).getParent() != parsedCommands.get(i + 1).getParent()) { break; }
                 start = i;
             }
