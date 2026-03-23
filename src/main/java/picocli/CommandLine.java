@@ -14334,7 +14334,7 @@ public class CommandLine {
                     if (interactiveValue != null) {
                         actualValue = new String(interactiveValue);
                     }
-                    ITypeConverter<?> converter = getTypeConverter(argSpec.auxiliaryTypes(), argSpec, 0);
+                    ITypeConverter<?> converter = getTypeConverter(argSpec.auxiliaryTypes(), argSpec, -1);
                     newValue = tryConvert(argSpec, -1, converter, actualValue, 0);
                 } else { // type is char[], no type conversion needed
                     if (interactiveValue == null) { // setting command line arg to char[] field
