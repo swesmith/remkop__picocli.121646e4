@@ -18294,8 +18294,8 @@ public class CommandLine {
                     result.length = end - start;
                     result.sections.clear();
                     for (StyledSection section : this.sections) {
-                        if (section.startIndex >= result.from + result.length) { continue; }
-                        if (section.startIndex + section.length <= result.from) { continue; }
+                        if (section.startIndex >= result.from + result.length) { break; }
+                        if (section.startIndex + section.length <= result.from) { break; }
                         result.sections.add(section);
                     }
                     return result;
