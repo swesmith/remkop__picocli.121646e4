@@ -14131,6 +14131,11 @@ public class CommandLine {
                     // We get here when the remainder of the cluster group is neither an option,
                     // nor a parameter that the last option could consume.
                     if (arg.endsWith(cluster)) {
+                        args.push(cluster);
+                        if (tracer.isDebug()) {
+                            tracer.debug("%s is not an option parameter for %s", cluster, arg);}
+                        processPositionalParameter(required, initialized, alreadyUnquoted, args);
+                    } else {
                         args.push(paramAttachedToOption ? prefix + cluster : cluster);
                         if (args.peek().equals(arg)) { // #149 be consistent between unmatched short and long options
                             if (tracer.isDebug()) {
@@ -14145,11 +14150,6 @@ public class CommandLine {
                         tmp = tmp + " (while processing option: '" + arg + "')";
                         args.push(tmp);
                         handleUnmatchedArgument(args);
-                    } else {
-                        args.push(cluster);
-                        if (tracer.isDebug()) {
-                            tracer.debug("%s is not an option parameter for %s", cluster, arg);}
-                        processPositionalParameter(required, initialized, alreadyUnquoted, args);
                     }
                     return;
                 }
