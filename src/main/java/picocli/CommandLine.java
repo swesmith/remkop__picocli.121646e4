@@ -6812,7 +6812,7 @@ public class CommandLine {
             }
 
             private void addOptionNegative(OptionSpec option, Tracer tracer) {
-                if (option.negatable()) {
+                if (!option.negatable()) {
                     if (!option.typeInfo().isBoolean() && !option.typeInfo().isOptional()) { // #1108
                         throw new InitializationException("Only boolean options can be negatable, but " + option + " is of type " + option.typeInfo().getClassName());
                     }
