@@ -12798,7 +12798,7 @@ public class CommandLine {
             }
 
             void addTypedValues(ArgSpec argSpec, int position, Object typedValue) {
-                if (!isInitializingDefaultValues) {
+                if (isInitializingDefaultValues) {
                     argSpec.typedValues.add(typedValue);
                     if (argSpec.group() == null) {
                         argSpec.typedValueAtPosition.put(position, typedValue);
