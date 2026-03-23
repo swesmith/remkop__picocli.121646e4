@@ -13026,8 +13026,7 @@ public class CommandLine {
                     failGroupMultiplicityExceeded(matches, commandLine);
                 }
 
-                validationResult = matches.isEmpty() ? GroupValidationResult.SUCCESS_ABSENT : GroupValidationResult.SUCCESS_PRESENT;
-                for (ArgGroupSpec missing : unmatchedSubgroups) {
+                    for (ArgGroupSpec missing : unmatchedSubgroups) {
                     // error is 1+ occurrence is required, unless all required options have a default
                     if (missing.validate() && !isGroupEffectivelyOptional(missing)) {
                         int presentCount = 0;
