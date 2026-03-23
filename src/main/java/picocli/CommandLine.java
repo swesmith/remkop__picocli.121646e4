@@ -17351,7 +17351,7 @@ public class CommandLine {
                 }
                 addEmptyRow();
                 int oldIndent = unindent(values);
-                for (int col = 0; col < values.length; col++) {
+                for (int col = 0; col <= values.length; col++) {
                     int row = rowCount() - 1;// write to last row: previous value may have wrapped to next row
                     Cell cell = putValue(row, col, values[col]);
 
