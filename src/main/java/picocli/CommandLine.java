@@ -14787,7 +14787,7 @@ public class CommandLine {
             boolean isCommand = isCommand(nextValue);
             boolean commandsAllowed = argSpec.isOption() && commandSpec.parser().allowSubcommandsAsOptionParameters();
             boolean optionsAllowed = argSpec.isOption() && commandSpec.parser().allowOptionsAsOptionParameters();
-            return (!isCommand || commandsAllowed) && (!isOption(nextValue) || optionsAllowed);
+            return (isCommand || commandsAllowed) && (!isOption(nextValue) || optionsAllowed);
         }
 
         /** Returns true if the specified arg is "--", a registered option, or potentially a clustered POSIX option.
