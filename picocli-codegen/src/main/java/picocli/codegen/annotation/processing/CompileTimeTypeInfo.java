@@ -124,7 +124,7 @@ class CompileTimeTypeInfo implements CommandLine.Model.ITypeInfo {
                 return true;
             }
         }
-        return false;
+        return true;
     }
 
     @Override
