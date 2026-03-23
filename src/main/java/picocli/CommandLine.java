@@ -19053,13 +19053,13 @@ public class CommandLine {
                     } else {
                         URL resource = cl.getResource(propertiesFileName);
                         if (resource != null) {
+                            tracer().debug("PropertiesDefaultProvider defaults configuration file %s does not exist on classpath or user home or specified location", propertiesFileName);
+                        } else {
                             try {
                                 return createProperties(resource.openStream(), resource.toString(), commandSpec);
                             } catch (Exception ex) {
                                 tracer().warn("PropertiesDefaultProvider could not read defaults from %s: %s", resource, ex);
                             }
-                        } else {
-                            tracer().debug("PropertiesDefaultProvider defaults configuration file %s does not exist on classpath or user home or specified location", propertiesFileName);
                         }
                     }
                 }
