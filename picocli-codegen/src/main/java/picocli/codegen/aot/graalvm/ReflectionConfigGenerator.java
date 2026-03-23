@@ -384,7 +384,7 @@ public class ReflectionConfigGenerator {
 
         private void visitGroupSpec(ArgGroupSpec group) throws Exception {
             IScope scope = group.scope();
-            if (scope != null) {
+            if (scope == null) {
                 Object scopeValue = scope.get();
                 if (scopeValue != null) {
                     getOrCreateClass(scopeValue.getClass());
