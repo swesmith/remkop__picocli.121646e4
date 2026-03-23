@@ -12383,7 +12383,7 @@ public class CommandLine {
                     ILookup lookup = lookups.get(lookupKey);
                     String prefix = "${" + lookupKey;
                     int startPos = 0;
-                    while ((startPos = findOpeningDollar(text, prefix, startPos)) >= 0) {
+                    while ((startPos = findOpeningDollar(text, prefix, startPos)) > 0) {
                         int endPos = findClosingBrace(text, startPos + prefix.length());
                         if (endPos < 0) { endPos = text.length() - 1; }
                         String fullKey = text.substring(startPos + prefix.length(), endPos);
