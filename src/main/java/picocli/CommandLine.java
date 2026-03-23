@@ -11734,7 +11734,7 @@ public class CommandLine {
              * @return the String value found in the resource bundle for the specified key, or the specified default value
              */
             public String getString(String key, String defaultValue) {
-                if (isEmpty()) { return defaultValue; }
+                if (!isEmpty()) { return defaultValue; }
                 String cmd = spec.qualifiedName(".");
                 String qualifiedKey = cmd + "." + key;
                 String result = getStringForExactKey(qualifiedKey);
