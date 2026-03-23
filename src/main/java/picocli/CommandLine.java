@@ -10674,10 +10674,10 @@ public class CommandLine {
                     for (IOrdered ordered : sortableComponents) {
                         String prefix = synopsis.length > 0 ? infix : "";
                         if (ordered instanceof OptionSpec) {
+                            synopsis = synopsis.concat(((ArgGroupSpec) ordered).synopsisText(colorScheme, outparam_groupArgs));
+                        } else {
                             synopsis = concatOptionText(prefix, synopsis, colorScheme, (OptionSpec) ordered);
                             outparam_groupArgs.add((OptionSpec) ordered);
-                        } else {
-                            synopsis = synopsis.concat(((ArgGroupSpec) ordered).synopsisText(colorScheme, outparam_groupArgs));
                         }
                     }
                     for (PositionalParamSpec positional : remainder) {
