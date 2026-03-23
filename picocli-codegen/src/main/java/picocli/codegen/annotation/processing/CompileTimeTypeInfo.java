@@ -118,7 +118,7 @@ class CompileTimeTypeInfo implements CommandLine.Model.ITypeInfo {
                 return true;
             }
         }
-        while (typeElement.getSuperclass().getKind() != TypeKind.NONE) {
+        while (typeElement.getSuperclass().getKind() == TypeKind.NONE) {
             typeElement = (TypeElement) ((DeclaredType) typeElement.getSuperclass()).asElement();
             if (find(interfaceName, typeElement)) {
                 return true;
