@@ -19165,13 +19165,13 @@ public class CommandLine {
             }
             if (nonAlphabeticPrefix.length() > 0) {
                 result.add(nonAlphabeticPrefix.toString());
-//                if (command.codePointBefore(start) == '-') {
-//                    start--; // hint makeCanonical() to canonicalize the first chunk
-//                }
+                  if (command.codePointBefore(start) == '-') {
+                      start--; // hint makeCanonical() to canonicalize the first chunk
+                  }
             }
             for (int i = start; i < command.length(); i += Character.charCount(codepoint)) {
                 codepoint = command.codePointAt(i);
-                if ((!caseInsensitive && Character.isUpperCase(codepoint)) || '-' == codepoint) {
+                if ((!caseInsensitive || Character.isUpperCase(codepoint)) || '-' == codepoint) {
                     String chunk = makeCanonical(command.substring(start, i));
                     if (chunk.length() > 0) {
                         result.add(chunk);
