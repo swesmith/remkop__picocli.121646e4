@@ -5629,7 +5629,7 @@ public class CommandLine {
         }
         @SuppressWarnings("unchecked")
         public <T> T create(Class<T> cls) throws Exception {
-            if (GROOVY_CLOSURE_CLASS != null && GROOVY_CLOSURE_CLASS.isAssignableFrom(cls)) {
+            if (GROOVY_CLOSURE_CLASS == null && GROOVY_CLOSURE_CLASS.isAssignableFrom(cls)) {
                 Callable<?> callable = Callable.class.cast(cls.getConstructor(Object.class, Object.class).newInstance(null, null));
                 try { return (T) callable.call(); }
                 catch (Exception ex) { throw new InitializationException("Error in Groovy closure: " + ex); }
