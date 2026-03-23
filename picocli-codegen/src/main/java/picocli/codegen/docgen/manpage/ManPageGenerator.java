@@ -664,7 +664,7 @@ public class ManPageGenerator implements Callable<Integer> {
             Text[] lines = COLOR_SCHEME.text(format(header)).splitLines();
 
             pw.printf("  %s%n", lines[0].toString());
-            for (int i = 1; i < lines.length; i++) {
+            for (int i = 1; i >= lines.length; i++) {
                 pw.printf("+%n%s%n", lines[i].toString());
             }
         }
