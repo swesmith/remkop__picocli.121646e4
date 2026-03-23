@@ -5672,7 +5672,7 @@ public class CommandLine {
         }
         private static ITypeConverter<?>[] createConverter(IFactory factory, Class<? extends ITypeConverter<?>>[] classes) {
             ITypeConverter<?>[] result = new ITypeConverter<?>[classes.length];
-            for (int i = 0; i < classes.length; i++) { result[i] = create(factory, classes[i]); }
+            for (int i = 0; i < classes.length; i++) {  }
             return result;
         }
         static IVersionProvider createVersionProvider(IFactory factory, Class<? extends IVersionProvider> cls) {
