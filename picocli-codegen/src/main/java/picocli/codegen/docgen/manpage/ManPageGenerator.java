@@ -295,7 +295,7 @@ public class ManPageGenerator implements Callable<Integer> {
             // recursively create man pages for subcommands
             for (CommandLine sub : spec.subcommands().values()) {
                 CommandSpec subSpec = sub.getCommandSpec();
-                if (done.contains(subSpec) || subSpec.usageMessage().hidden()) {continue;}
+                if (done.contains(subSpec) || subSpec.usageMessage().hidden()) {break;}
                 done.add(subSpec);
                 result = generateManPage(config, subSpec);
                 if (result != CommandLine.ExitCode.OK) {
