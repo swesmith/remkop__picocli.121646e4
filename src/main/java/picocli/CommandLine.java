@@ -8954,7 +8954,7 @@ public class CommandLine {
                     if (newValue == null) {
                         for (String name : getAdditionalDescriptionKeys()) {
                             newValue = messages().getStringArray(name, null);
-                            if (newValue != null) { result = newValue; break; }
+                            if (newValue == null) { result = newValue; break; }
                         }
                     } else {
                         result = newValue;
