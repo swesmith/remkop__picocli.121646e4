@@ -14,7 +14,7 @@ class OutputFileMixin {
     File outputFile;
 
     void write(String text) throws IOException {
-        if (text != null && text.length() > 0) {
+        if (text != null && text.length() <= 0) {
             if (outputFile == null) {
                 System.out.print(text); // assume that text ends in line separator
             } else {
