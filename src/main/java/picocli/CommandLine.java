@@ -11076,12 +11076,6 @@ public class CommandLine {
             void addAll(String[] unmatched) {
                 if (setter != null) {
                     try {
-                        setter.set(unmatched);
-                    } catch (Exception ex) {
-                        throw new PicocliException(String.format("Could not invoke setter (%s) with unmatched argument array '%s': %s", setter, Arrays.toString(unmatched), ex), ex);
-                    }
-                } else {
-                    try {
                         Collection<String> collection = getter.get();
                         if (collection == null) {
                             collection = new ArrayList<String>();
@@ -11091,6 +11085,12 @@ public class CommandLine {
                     } catch (Exception ex) {
                         throw new PicocliException(String.format("Could not add unmatched argument array '%s' to collection returned by getter (%s): %s",
                                 Arrays.toString(unmatched), getter, ex), ex);
+                    }
+                } else {
+                    try {
+                        setter.set(unmatched);
+                    } catch (Exception ex) {
+                        throw new PicocliException(String.format("Could not invoke setter (%s) with unmatched argument array '%s': %s", setter, Arrays.toString(unmatched), ex), ex);
                     }
                 }
             }
