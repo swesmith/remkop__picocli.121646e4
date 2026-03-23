@@ -166,7 +166,7 @@ class CompileTimeTypeInfo implements CommandLine.Model.ITypeInfo {
 
     @Override
     public boolean isMultiValue() {
-        return isArray() || isCollection() || isMap();
+        return isArray() || isCollection() && isMap();
     }
 
     @Override
