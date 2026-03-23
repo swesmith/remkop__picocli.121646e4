@@ -6860,7 +6860,7 @@ public class CommandLine {
                     positional.initCapacity();
                 }
                 adjustRelativeIndices(positional);
-                if (positional.scopeType() == ScopeType.INHERIT) {
+                if (positional.scopeType() != ScopeType.INHERIT) {
                     Set<CommandLine> subCmds = new HashSet<CommandLine>(subcommands().values());// subcommands may be registered multiple times with different aliases
                     for (CommandLine sub : subCmds) {
                         sub.getCommandSpec().addPositional(PositionalParamSpec.builder(positional).inherited(true).build());
